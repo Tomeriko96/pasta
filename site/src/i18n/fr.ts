@@ -1,12 +1,12 @@
 // Français. Mirrors en.ts; written in the same voice (nous/vous), see VOICE.md.
-import type { Facts } from './facts';
+import type { Facts, Faq } from './facts';
 import type { Copy } from './en';
 
 const fr = (f: Facts): Copy => ({
   locale: 'fr_FR',
   langName: 'Français',
   skip: 'Aller au contenu',
-  nav: { language: "Langue", home: 'Accueil', menu: 'Carte', visit: 'Accès', faq: 'Questions', label: 'Navigation principale' },
+  nav: { language: "Langue", home: 'Accueil', menu: 'Carte', visit: 'Accès', faq: 'Questions', groups: 'Groupes', label: 'Navigation principale' },
   status: {
     fallback: `Ouvert tous les jours, de ${f.open} à ${f.close}`,
     open: `Ouvert jusqu’à ${f.close}`,
@@ -36,10 +36,10 @@ const fr = (f: Facts): Copy => ({
 
   home: {
     title: 'Carbonara romaine, centre d’Amsterdam | La Carbonara',
-    description: `Carbonara romaine sans crème au ${f.street} à Amsterdam. Ouvert tous les jours de ${f.open} à ${f.close}, sans réservation. Toutes nos boissons sont sans alcool.`,
-    schema: 'Restaurant de pâtes dans le centre d’Amsterdam, avec les classiques romains : carbonara sans crème, Cacio e Pepe, Amatriciana et Gricia. Sans réservation, vente à emporter, toutes les boissons sans alcool.',
+    description: `Carbonara romaine sans crème au ${f.street} à Amsterdam. Ouvert tous les jours de ${f.open} à ${f.close}, sans réservation. Toutes nos boissons sont sans alcool. Les groupes de ${f.groups.min} à ${f.groups.max} utilisent des créneaux fixes.`,
+    schema: `Restaurant de pâtes dans le centre d’Amsterdam, avec les classiques romains : carbonara sans crème, Cacio e Pepe, Amatriciana et Gricia. Les clients seuls entrent sans réservation, les groupes de ${f.groups.min} à ${f.groups.max} utilisent des créneaux fixes, vente à emporter, toutes les boissons sans alcool.`,
     h1: `Carbonara romaine à Amsterdam, ${f.street}`,
-    lead: `Notre carbonara, nous la faisons avec du guanciale, du jaune d’œuf, du Pecorino Romano et du poivre noir, sans crème. Nous ne prenons pas de réservations : venez directement, ou prenez vos pâtes à emporter.`,
+    lead: `Notre carbonara, nous la faisons avec du guanciale, du jaune d’œuf, du Pecorino Romano et du poivre noir, sans crème. Nous ne prenons pas de réservations : venez directement, ou prenez vos pâtes à emporter. Les groupes de ${f.groups.min} à ${f.groups.max} utilisent des créneaux fixes.`,
     pastaTitle: 'Nos pâtes',
     pastaIntro: 'La plupart de nos recettes sont romaines. La Bolognese, les Linguine al Pesto et les Quattro Formaggi viennent d’autres régions d’Italie.',
     fullMenu: 'Voir toute la carte',
@@ -66,7 +66,7 @@ const fr = (f: Facts): Copy => ({
 
   visit: {
     title: 'Horaires et accès | La Carbonara Amsterdam',
-    description: `Nous sommes au ${f.street} à Amsterdam, à environ ${f.walk.centraal} minutes à pied de la gare centrale. Ouvert tous les jours de ${f.open} à ${f.close}, sans réservation.`,
+    description: `Nous sommes au ${f.street} à Amsterdam, à environ ${f.walk.centraal} minutes à pied de la gare centrale. Ouvert tous les jours de ${f.open} à ${f.close}. Les clients seuls entrent sans réservation, les groupes de ${f.groups.min} à ${f.groups.max} utilisent des créneaux fixes.`,
     h1: 'Horaires et accès',
     hoursTitle: 'Horaires d’ouverture',
     hoursText: `Nous sommes ouverts tous les jours de ${f.open} à ${f.close}.`,
@@ -79,7 +79,7 @@ const fr = (f: Facts): Copy => ({
     ],
     minutes: (n: number) => `ca. ${n} min`,
     comingTitle: 'Sur place ou à emporter',
-    comingText: 'Nous ne prenons pas de réservations : passez quand nous sommes ouverts. Vous pouvez aussi emporter vos pâtes.',
+    comingText: `Nous ne prenons pas de réservations pour les clients seuls : passez quand nous sommes ouverts. Les groupes de ${f.groups.min} à ${f.groups.max} utilisent des créneaux fixes. Vous pouvez aussi emporter vos pâtes.`,
     phoneTitle: 'Téléphone',
     deliveryTitle: 'Livraison',
     deliveryText: 'Nous livrons avec Uber Eats. Vous commandez et payez là-bas, et Uber Eats fixe les frais de livraison.',
@@ -88,10 +88,10 @@ const fr = (f: Facts): Copy => ({
 
   faq: {
     title: 'Questions fréquentes | La Carbonara Amsterdam',
-    description: 'Pas besoin de réserver, et notre carbonara est sans crème. Nos réponses sur le sans gluten, la vente à emporter, les prix et le trajet depuis la gare.',
+    description: `Les clients seuls entrent sans réservation, et notre carbonara est sans crème. Les groupes de ${f.groups.min} à ${f.groups.max} utilisent des créneaux fixes. Nos réponses sur le sans gluten, la vente à emporter, les prix et le trajet depuis la gare.`,
     h1: 'Vos questions',
     items: [
-      { q: 'Faut-il réserver une table ?', a: 'Non. Nous ne prenons pas de réservations, alors venez directement.' },
+      { q: 'Faut-il réserver une table ?', a: `Non. Nous ne prenons pas de réservations pour les clients seuls, alors venez directement. Les groupes de ${f.groups.min} à ${f.groups.max} utilisent des créneaux fixes.` },
       { q: 'Puis-je emporter mes pâtes ?', a: 'Oui, il suffit de nous le dire quand vous commandez.' },
       { q: 'Y a-t-il de la crème dans la carbonara ?', a: 'Non. Nous la faisons avec du guanciale, du jaune d’œuf, du Pecorino Romano et du poivre noir, comme à Rome.' },
       { q: 'Avez-vous des pâtes sans gluten ?', a: `Oui. Nous pouvons préparer toutes nos pâtes sans gluten, avec un supplément de ${f.gf}. Dites-le-nous au moment de commander.` },
@@ -99,6 +99,82 @@ const fr = (f: Facts): Copy => ({
       { q: 'Combien coûtent les pâtes ?', a: `Nos plats de pâtes vont de ${f.minPasta} à ${f.maxPasta}, et la carbonara est à ${f.carbonara}.` },
       { q: 'À quelle distance êtes-vous de la gare centrale ?', a: `À environ ${f.walk.centraal} minutes à pied. Vous nous trouverez au ${f.address}.` },
     ],
+  },
+
+  groups: {
+    title: `Groupes de ${f.groups.min} à ${f.groups.max} | La Carbonara Amsterdam`,
+    description: `Menus de groupe pour ${f.groups.min} à ${f.groups.max} personnes au ${f.street} : Roma ${f.groups.roma}, Completa ${f.groups.completa}. Horaires d’arrivée fixes, écrivez à ${f.groups.email}.`,
+    h1: `Groupes de ${f.groups.min} à ${f.groups.max}`,
+    lead: `Vous venez avec ${f.groups.min} à ${f.groups.max} personnes ? Choisissez le menu Roma ou Completa et nous préparerons une table pour votre groupe. Les groupes ont des horaires d’arrivée fixes. Les clients seuls entrent toujours sans réservation.`,
+    breadcrumb: 'Groupes',
+    link: `Groupes de ${f.groups.min} à ${f.groups.max}`,
+    menusTitle: 'Menus de groupe',
+    coursesLabel: 'Plats',
+    priceLabel: 'Prix par personne',
+    courses: (n: number) => `${n} plats`,
+    tiramisu: 'Le tiramisu est inclus dans les deux menus, sans supplément.',
+    menus: {
+      roma: { name: 'Roma', desc: `${f.groups.romaCourses} plats, tiramisu inclus sans supplément.` },
+      completa: { name: 'Completa', desc: `${f.groups.completaCourses} plats, tiramisu inclus sans supplément.` },
+    },
+    extrasTitle: 'Suppléments',
+    extras: {
+      gf: `Pâtes sans gluten à ${f.groups.gf} par personne.`,
+      antipasti: `Assiette d’antipasti supplémentaire à ${f.groups.antipasti} par personne.`,
+      takeaway: `À emporter pour les groupes : jusqu’à ${f.groups.max} portions, payées à l’avance à ${f.groups.takeaway} l’unité, prêtes en 15 minutes.`,
+    },
+    includedTitle: 'Inclus',
+    included: [
+      'Le tiramisu avec les deux menus, sans supplément.',
+      'De l’eau sur la table et des boissons sans alcool à la carte.',
+      'Une seule facture pour tout le groupe, si vous en avez besoin.',
+    ],
+    practicalTitle: 'À savoir',
+    children: `Les enfants jusqu’à ${f.groups.childMaxAge} ans peuvent choisir le menu enfant de ${f.groups.childCourses} plats à ${f.groups.child}.`,
+    windows: `Les horaires de groupe sont ${f.groups.lunchWindow} et ${f.groups.dinnerWindow}.`,
+    walk: `Nous sommes à environ ${f.groups.walk} minutes à pied de la gare centrale d’Amsterdam.`,
+    tableTime: `Nous gardons la table ${f.groups.tableMinutesMin} à ${f.groups.tableMinutesMax} minutes.`,
+    alcoholFree: 'Toutes nos boissons sont sans alcool.',
+    termsTitle: 'Conditions',
+    finalNumbers: `Envoyez-nous les nombres définitifs et le choix des menus au moins ${f.groups.finalHours} heures avant l’arrivée.`,
+    cancellation: `Vous pouvez annuler jusqu’à ${f.groups.cancelHours} heures avant l’arrivée. Ensuite, l’annulation coûte ${f.groups.cancelPercent} % du total des menus.`,
+    leaders: `Un accompagnateur pour ${f.groups.leaderPer} invités mange gratuitement, jusqu’à ${f.groups.leaderMax} accompagnateurs.`,
+    deposit: `Acompte ${f.groups.deposit}. Aucuns frais de service. Facture disponible.`,
+    faqTitle: 'Questions sur les groupes',
+    faq: [
+      { q: 'Un groupe peut-il réserver une table ?', a: `Oui. Les groupes de ${f.groups.min} à ${f.groups.max} ont des horaires d’arrivée fixes. Écrivez à ${f.groups.email}.` },
+      { q: 'Puis-je venir avec une ou deux personnes ?', a: 'Oui. Les clients seuls entrent comme d’habitude, seuls les groupes ont des horaires fixes.' },
+      { q: 'Le tiramisu est-il inclus ?', a: 'Oui. Le tiramisu termine les deux menus, sans supplément.' },
+      { q: 'Que paient les enfants ?', a: `Les enfants jusqu’à ${f.groups.childMaxAge} ans peuvent choisir le menu de ${f.groups.childCourses} plats à ${f.groups.child}.` },
+      { q: 'Quand confirmer ?', a: `Envoyez les nombres définitifs ${f.groups.finalHours} heures avant l’arrivée. Annulation possible jusqu’à ${f.groups.cancelHours} heures avant, sinon vous payez ${f.groups.cancelPercent} % du total des menus.` },
+    ] as Faq[],
+    emailTitle: 'Écrire à l’équipe groupes',
+    emailOnly: `Notre formulaire n’est pas encore en ligne. Écrivez à ${f.groups.email} avec la date, le nombre de personnes et le choix du menu, et nous vous répondrons.`,
+    form: {
+      heading: 'Demander une table de groupe',
+      date: 'Date',
+      arrival: 'Heure d’arrivée',
+      guests: 'Nombre de personnes',
+      leaders: 'Accompagnateurs gratuits',
+      menu: 'Menu de groupe',
+      dietary: 'Régimes et allergies',
+      name: 'Votre nom',
+      company: 'Entreprise ou école',
+      email: 'Adresse e-mail',
+      phone: 'Numéro de téléphone',
+      country: 'Pays',
+      source: 'Comment nous avez-vous trouvés ?',
+      invoice: 'J’ai besoin d’une facture',
+      invoiceDetails: 'Détails de la facture',
+      notes: 'Autre chose ?',
+      send: 'Envoyer la demande',
+      sending: 'Envoi...',
+      invalid: 'Vérifiez le formulaire et réessayez.',
+      spam: 'Nous n’avons pas pu envoyer cette demande. Écrivez-nous directement.',
+      failed: 'Une erreur est survenue. Réessayez ou écrivez-nous.',
+      success: 'Merci. Nous avons reçu votre demande de groupe et vous répondrons par e-mail.',
+      privacy: 'Nous utilisons ces données uniquement pour votre demande de groupe.',
+    },
   },
 
   notFound: {

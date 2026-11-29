@@ -38,6 +38,13 @@
       ]
     },
     {
+      "id": "desserts",
+      "title": "Desserts",
+      "items": [
+        {"name": "Tiramisu", "price": 7, "desc": "Coffee-soaked sponge with mascarpone."}
+      ]
+    },
+    {
       "id": "soft-drinks",
       "title": "Soft Drinks",
       "items": [

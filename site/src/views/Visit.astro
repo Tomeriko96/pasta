@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Storefront from '../components/Storefront.astro';
-import { restaurant as r, type Lang } from '../lib/site';
+import { routes, restaurant as r, type Lang } from '../lib/site';
 import { copy } from '../i18n/copy';
 
 interface Props { lang: Lang }
@@ -43,6 +43,7 @@ const v = t.visit;
       <section aria-labelledby="coming-title">
         <h2 id="coming-title">{v.comingTitle}</h2>
         <p>{v.comingText}</p>
+        <p class="more"><a href={routes.groups[lang]}>{t.groups.link}</a></p>
       </section>
       <section aria-labelledby="delivery-title">
         <h2 id="delivery-title">{v.deliveryTitle}</h2>

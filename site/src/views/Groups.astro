@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqList from '../components/FaqList.astro';
+import GroupForm from '../components/GroupForm.astro';
+import { groups, groupMenuSchema, groupFaqSchema, groupBreadcrumbSchema } from '../lib/groups';
+import { formatPrice, routes, type Lang } from '../lib/site';
+import { copy } from '../i18n/copy';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy(lang);
+const g = t.groups;
+const price = (value: number) => formatPrice(value, lang);
+const menus = groups.menus.map((menu) => ({
+  name: menu.id === 'roma' ? g.menus.roma.name : g.menus.completa.name,
+  desc: menu.id === 'roma' ? g.menus.roma.desc : g.menus.completa.desc,
+  courses: g.courses(menu.courses),
+  price: price(menu.price),
+}));
+const practical = [g.children, g.windows, g.walk, g.tableTime, g.alcoholFree];
+const terms = [g.finalNumbers, g.cancellation, g.leaders, g.deposit];
+---
+<Base lang={lang} route="groups" title={g.title} description={g.description} schema={[groupMenuSchema(lang), groupFaqSchema(lang), groupBreadcrumbSchema(lang)]}>
+  <div class="page-head">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label={g.breadcrumb}>
+        <ol>
+          <li><a href={routes.home[lang]}>{t.nav.home}</a></li>
+          <li aria-current="page">{g.breadcrumb}</li>
+        </ol>
+      </nav>
+      <h1>{g.h1}</h1>
+      <p class="lead">{g.lead}</p>
+    </div>
+  </div>
+  <div class="wrap narrow groups-page">
+    <section aria-labelledby="group-menus">
+      <h2 id="group-menus">{g.menusTitle}</h2>
+      <table class="group-table">
+        <thead><tr><th scope="col">{g.menusTitle}</th><th scope="col">{g.coursesLabel}</th><th scope="col">{g.priceLabel}</th></tr></thead>
+        <tbody>
+          {menus.map((menu) => (
+            <tr>
+              <th scope="row">{menu.name}<span class="group-desc">{menu.desc}</span></th>
+              <td>{menu.courses}</td>
+              <td>{menu.price}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>{g.tiramisu}</p>
+    </section>
+
+    <section aria-labelledby="group-extras">
+      <h2 id="group-extras">{g.extrasTitle}</h2>
+      <ul class="group-list">
+        <li>{g.extras.gf}</li>
+        <li>{g.extras.antipasti}</li>
+        <li>{g.extras.takeaway}</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="group-included">
+      <h2 id="group-included">{g.includedTitle}</h2>
+      <ul class="group-list">
+        {g.included.map((line) => <li>{line}</li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="group-practical">
+      <h2 id="group-practical">{g.practicalTitle}</h2>
+      <table class="group-table">
+        <tbody>
+          {practical.map((line) => <tr><td>{line}</td></tr>)}
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="group-terms">
+      <h2 id="group-terms">{g.termsTitle}</h2>
+      <ul class="group-list">
+        {terms.map((line) => <li>{line}</li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="group-faq">
+      <h2 id="group-faq">{g.faqTitle}</h2>
+      <FaqList items={g.faq} level="h3" />
+    </section>
+
+    <section aria-labelledby="group-email">
+      <h2 id="group-email">{g.emailTitle}</h2>
+      {groups.formEnabled ? <GroupForm lang={lang} /> : (
+        <>
+          <p>{g.emailOnly}</p>
+          <p><a href={`mailto:${groups.email}`}>{groups.email}</a></p>
+        </>
+      )}
+    </section>
+  </div>
+</Base>
