@@ -6,7 +6,7 @@ import OpenStatus from './OpenStatus.astro';
 interface Props { lang: Lang; route: RouteKey | null }
 const { lang, route } = Astro.props;
 const t = copy(lang);
-const nav: RouteKey[] = ['menu', 'visit', 'faq'];
+const nav: RouteKey[] = ['menu', 'visit', 'groups', 'faq'];
 ---
 <header class="site-top">
 <div class="topbar">

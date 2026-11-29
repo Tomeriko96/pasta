@@ -3,14 +3,14 @@ import Base from '../layouts/Base.astro';
 import MenuSection from '../components/MenuSection.astro';
 import DishPhoto from '../components/DishPhoto.astro';
 import bruschetta from '../assets/bruschetta.jpg';
-import { sections, sectionTitle, menuSchema, type Lang } from '../lib/site';
+import { routes, sections, sectionTitle, menuSchema, type Lang } from '../lib/site';
 import { copy } from '../i18n/copy';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = copy(lang);
 const t = c.menu;
-const food = sections.filter((s) => ['antipasti', 'pasta', 'extras'].includes(s.id));
+const food = sections.filter((s) => ['antipasti', 'pasta', 'extras', 'desserts'].includes(s.id));
 const drinks = sections.filter((s) => !food.includes(s));
 ---
 <Base lang={lang} route="menu" title={t.title} description={t.description} schema={[menuSchema(lang)]}>
@@ -19,6 +19,7 @@ const drinks = sections.filter((s) => !food.includes(s));
       <div>
         <h1>{t.h1}</h1>
         <p class="lead">{t.lead}</p>
+        <p class="more"><a href={routes.groups[lang]}>{c.groups.link}</a></p>
       </div>
       <DishPhoto src={bruschetta} alt={c.photos.bruschetta} class="head-photo" sizes="(min-width: 960px) 440px, 100vw" />
     </div>

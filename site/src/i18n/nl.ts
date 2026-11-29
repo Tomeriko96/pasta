@@ -1,12 +1,12 @@
 // Nederlands. Mirrors en.ts; written in the same voice (je/jij), see VOICE.md.
-import type { Facts } from './facts';
+import type { Facts, Faq } from './facts';
 import type { Copy } from './en';
 
 const nl = (f: Facts): Copy => ({
   locale: 'nl_NL',
   langName: 'Nederlands',
   skip: 'Naar de inhoud',
-  nav: { language: "Taal", home: 'Home', menu: 'Menu', visit: 'Route', faq: 'Vragen', label: 'Hoofdnavigatie' },
+  nav: { language: "Taal", home: 'Home', menu: 'Menu', visit: 'Route', faq: 'Vragen', groups: 'Groepen', label: 'Hoofdnavigatie' },
   status: {
     fallback: `Elke dag open, ${f.open} tot ${f.close}`,
     open: `Nu open tot ${f.close}`,
@@ -36,10 +36,10 @@ const nl = (f: Facts): Copy => ({
 
   home: {
     title: 'Romeinse carbonara bij Amsterdam Centraal | La Carbonara',
-    description: `Carbonara met guanciale, eidooier en Pecorino Romano, zonder room. Elke dag open van ${f.open} tot ${f.close}, zonder reservering. Afhalen kan ook.`,
-    schema: 'Pastarestaurant in Amsterdam met Romeinse klassiekers: carbonara zonder room, Cacio e Pepe, Amatriciana en Gricia. Je loopt zo binnen, afhalen kan ook en alle drankjes zijn alcoholvrij.',
+    description: `Carbonara met guanciale, eidooier en Pecorino Romano, zonder room. Elke dag open van ${f.open} tot ${f.close}, zonder reservering. Afhalen kan ook. Groepen van ${f.groups.min} tot ${f.groups.max} gebruiken vaste groepstijden.`,
+    schema: `Pastarestaurant in Amsterdam met Romeinse klassiekers: carbonara zonder room, Cacio e Pepe, Amatriciana en Gricia. Losse gasten lopen binnen, groepen van ${f.groups.min} tot ${f.groups.max} gebruiken vaste groepstijden, afhalen kan ook en alle drankjes zijn alcoholvrij.`,
     h1: 'Carbonara zoals ze die in Rome maken',
-    lead: `Guanciale, eidooier, Pecorino Romano en zwarte peper. Room zit er niet in. Je loopt zo binnen, of je neemt je pasta mee.`,
+    lead: `Guanciale, eidooier, Pecorino Romano en zwarte peper. Room zit er niet in. Je loopt zo binnen, of je neemt je pasta mee. Groepen van ${f.groups.min} tot ${f.groups.max} gebruiken vaste groepstijden.`,
     pastaTitle: 'Onze pasta',
     pastaIntro: 'De meeste pasta’s zijn Romeins. Bolognese, pesto en quattro formaggi komen uit andere streken van Italië.',
     fullMenu: 'Het hele menu',
@@ -66,7 +66,7 @@ const nl = (f: Facts): Copy => ({
 
   visit: {
     title: 'Openingstijden en route | La Carbonara Amsterdam',
-    description: `Elke dag open van ${f.open} tot ${f.close}, aan de Lange Niezel, ongeveer ${f.walk.centraal} minuten lopen van Centraal. Reserveren kan niet, je loopt zo binnen. Afhalen kan ook.`,
+    description: `Elke dag open van ${f.open} tot ${f.close}, aan de Lange Niezel, ongeveer ${f.walk.centraal} minuten lopen van Centraal. Losse gasten lopen zo binnen, groepen van ${f.groups.min} tot ${f.groups.max} gebruiken vaste groepstijden. Afhalen kan ook.`,
     h1: 'Openingstijden en route',
     hoursTitle: 'Openingstijden',
     hoursText: `We zijn elke dag open van ${f.open} tot ${f.close}.`,
@@ -79,7 +79,7 @@ const nl = (f: Facts): Copy => ({
     ],
     minutes: (n: number) => `ca. ${n} min`,
     comingTitle: 'Binnenlopen of meenemen',
-    comingText: 'Je loopt zo binnen, reserveren kan niet. Je pasta meenemen kan ook.',
+    comingText: `Losse gasten lopen zo binnen, reserveren kan niet. Groepen van ${f.groups.min} tot ${f.groups.max} gebruiken vaste groepstijden. Je pasta meenemen kan ook.`,
     phoneTitle: 'Telefoon',
     deliveryTitle: 'Bezorgen',
     deliveryText: 'Bezorgen doen we via Uber Eats. Je bestelt en betaalt daar, en Uber Eats bepaalt de bezorgkosten.',
@@ -88,10 +88,10 @@ const nl = (f: Facts): Copy => ({
 
   faq: {
     title: 'Veelgestelde vragen | La Carbonara Amsterdam',
-    description: `Reserveren kan niet en in onze carbonara zit geen room. Elke pasta kan glutenvrij voor ${f.gf} extra, en meenemen kan ook.`,
+    description: `Losse gasten lopen zo binnen en in onze carbonara zit geen room. Groepen van ${f.groups.min} tot ${f.groups.max} gebruiken vaste groepstijden. Elke pasta kan glutenvrij voor ${f.gf} extra, en meenemen kan ook.`,
     h1: 'Veelgestelde vragen',
     items: [
-      { q: 'Moet ik reserveren?', a: 'Nee, je loopt zo binnen.' },
+      { q: 'Moet ik reserveren?', a: `Nee, losse gasten lopen zo binnen. Groepen van ${f.groups.min} tot ${f.groups.max} gebruiken vaste groepstijden.` },
       { q: 'Kan ik pasta meenemen?', a: 'Ja, laat het weten als je bestelt.' },
       { q: 'Zit er room in de carbonara?', a: 'Nee. We maken hem met guanciale, eidooier, Pecorino Romano en zwarte peper, zoals ze in Rome doen.' },
       { q: 'Hebben jullie glutenvrije pasta?', a: `Ja. Elke pasta kunnen we glutenvrij maken, voor ${f.gf} extra. Laat het weten als je bestelt.` },
@@ -99,6 +99,82 @@ const nl = (f: Facts): Copy => ({
       { q: 'Wat kost een pasta?', a: `Een pasta kost bij ons ${f.minPasta} tot ${f.maxPasta}, de carbonara ${f.carbonara}.` },
       { q: 'Hoe ver is het lopen vanaf Centraal?', a: `Ongeveer ${f.walk.centraal} minuten. Ons adres is ${f.address}.` },
     ],
+  },
+
+  groups: {
+    title: `Groepen van ${f.groups.min} tot ${f.groups.max} | La Carbonara Amsterdam`,
+    description: `Groepsmenu’s voor ${f.groups.min} tot ${f.groups.max} gasten aan ${f.street}: Roma ${f.groups.roma}, Completa ${f.groups.completa}. Vaste aankomsttijden, mail ${f.groups.email}.`,
+    h1: `Groepen van ${f.groups.min} tot ${f.groups.max}`,
+    lead: `Kom je met ${f.groups.min} tot ${f.groups.max} personen? Kies het Roma- of Completa-menu en wij zetten een tafel voor jullie klaar. Groepen komen op vaste tijden. Losse gasten lopen gewoon binnen.`,
+    breadcrumb: 'Groepen',
+    link: `Groepen van ${f.groups.min} tot ${f.groups.max}`,
+    menusTitle: 'Groepsmenu’s',
+    coursesLabel: 'Gangen',
+    priceLabel: 'Prijs per persoon',
+    courses: (n: number) => `${n} gangen`,
+    tiramisu: 'Bij beide menu’s zit tiramisu inbegrepen, zonder extra kosten.',
+    menus: {
+      roma: { name: 'Roma', desc: `${f.groups.romaCourses} gangen, met tiramisu erbij zonder extra kosten.` },
+      completa: { name: 'Completa', desc: `${f.groups.completaCourses} gangen, met tiramisu erbij zonder extra kosten.` },
+    },
+    extrasTitle: 'Extra’s',
+    extras: {
+      gf: `Glutenvrije pasta voor ${f.groups.gf} per persoon.`,
+      antipasti: `Extra antipasti-bord voor ${f.groups.antipasti} per persoon.`,
+      takeaway: `Afhaal voor groepen: maximaal ${f.groups.max} porties, vooraf betaald voor ${f.groups.takeaway} per portie, klaar in 15 minuten.`,
+    },
+    includedTitle: 'Inbegrepen',
+    included: [
+      'Tiramisu bij beide menu’s, zonder extra kosten.',
+      'Water op tafel en alcoholvrije drankjes van de kaart.',
+      'Één factuur voor de hele groep als je die wilt.',
+    ],
+    practicalTitle: 'Goed om te weten',
+    children: `Kinderen tot en met ${f.groups.childMaxAge} jaar kunnen het kindermenu met ${f.groups.childCourses} gangen krijgen voor ${f.groups.child}.`,
+    windows: `Groepen komen aan op ${f.groups.lunchWindow} of ${f.groups.dinnerWindow}.`,
+    walk: `We zitten op ongeveer ${f.groups.walk} minuten lopen van Amsterdam Centraal.`,
+    tableTime: `We houden de tafel ${f.groups.tableMinutesMin} tot ${f.groups.tableMinutesMax} minuten vrij.`,
+    alcoholFree: 'Alle drankjes zijn alcoholvrij.',
+    termsTitle: 'Voorwaarden',
+    finalNumbers: `Laat ons de definitieve aantallen en menukeuze minstens ${f.groups.finalHours} uur voor aankomst weten.`,
+    cancellation: `Je kunt tot ${f.groups.cancelHours} uur voor aankomst annuleren. Daarna betaal je ${f.groups.cancelPercent}% van de menuprijs.`,
+    leaders: `Eén begeleider per ${f.groups.leaderPer} gasten eet gratis, maximaal ${f.groups.leaderMax} begeleiders.`,
+    deposit: `Borg ${f.groups.deposit}. Geen servicekosten. Factuur mogelijk.`,
+    faqTitle: 'Vragen over groepen',
+    faq: [
+      { q: 'Kan een groep een tafel reserveren?', a: `Ja. Groepen van ${f.groups.min} tot ${f.groups.max} komen op vaste tijden. Mail ${f.groups.email}.` },
+      { q: 'Kan ik met één of twee personen binnenlopen?', a: 'Ja. Losse gasten lopen zo binnen, alleen groepen komen op vaste tijden.' },
+      { q: 'Zit er tiramisu bij?', a: 'Ja. Tiramisu is het laatste gerecht van beide menu’s, zonder extra kosten.' },
+      { q: 'Wat betalen kinderen?', a: `Kinderen tot en met ${f.groups.childMaxAge} jaar kunnen het menu met ${f.groups.childCourses} gangen krijgen voor ${f.groups.child}.` },
+      { q: 'Wanneer moet ik bevestigen?', a: `Geef de aantallen ${f.groups.finalHours} uur voor aankomst door. Annuleren kan tot ${f.groups.cancelHours} uur vooraf, daarna betaal je ${f.groups.cancelPercent}% van de menuprijs.` },
+    ] as Faq[],
+    emailTitle: 'Mail het groepenteam',
+    emailOnly: `Ons formulier is nog niet live. Mail ${f.groups.email} met je datum, aantal gasten en menukeuze, dan antwoorden we je.`,
+    form: {
+      heading: 'Vraag een groepstafel aan',
+      date: 'Datum',
+      arrival: 'Aankomsttijd',
+      guests: 'Aantal gasten',
+      leaders: 'Gratis begeleiders',
+      menu: 'Groepsmenu',
+      dietary: 'Dieetwensen',
+      name: 'Jouw naam',
+      company: 'Bedrijf of school',
+      email: 'E-mailadres',
+      phone: 'Telefoonnummer',
+      country: 'Land',
+      source: 'Hoe heb je ons gevonden?',
+      invoice: 'Ik wil een factuur',
+      invoiceDetails: 'Factuurgegevens',
+      notes: 'Nog iets?',
+      send: 'Aanvraag sturen',
+      sending: 'Versturen...',
+      invalid: 'Controleer het formulier en probeer het opnieuw.',
+      spam: 'We konden deze aanvraag niet versturen. Mail ons liever direct.',
+      failed: 'Er ging iets mis. Probeer het opnieuw of mail ons.',
+      success: 'Bedankt. We hebben je groepsaanvraag en antwoorden per e-mail.',
+      privacy: 'We gebruiken deze gegevens alleen voor je groepsaanvraag.',
+    },
   },
 
   notFound: {

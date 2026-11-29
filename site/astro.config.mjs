@@ -15,11 +15,15 @@ export default defineConfig({
         "default-src 'self'",
         "img-src 'self' data:",
         "font-src 'self'",
-        "connect-src 'self'",
+        "connect-src 'self' https://www.seafoodbistro.nl",
+        "frame-src https://challenges.cloudflare.com",
         "base-uri 'self'",
         "form-action 'self'",
         "object-src 'none'",
       ],
+      scriptDirective: {
+        resources: ["'self'", "https://challenges.cloudflare.com"],
+      },
     },
   },
 });

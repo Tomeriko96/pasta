@@ -1,11 +1,20 @@
 // /llms.txt: a plain-text fact sheet for AI assistants (ChatGPT, Claude,
 // Perplexity, Google AI). Built from the same data as the website.
 import type { APIRoute } from 'astro';
-import { restaurant as r, sections, formatPrice, canonical, glutenFreeSurcharge, LANGS } from '../lib/site';
+import { groups } from '../lib/groups';
+import { restaurant as r, sections, formatPrice, canonical, glutenFreeSurcharge, LANGS, ORIGIN } from '../lib/site';
 import { copy } from '../i18n/copy';
 
 export const GET: APIRoute = () => {
   const t = copy('en');
+  const p = (value: number) => formatPrice(value, 'en');
+  const lunch = groups.arrivalTimes.filter((time) => time < '14:00');
+  const dinner = groups.arrivalTimes.filter((time) => time >= '14:00');
+  const window = (times: string[]) => `${times[0]}-${times[times.length - 1]}`;
+  const groupMenus = groups.menus.map((menu) => {
+    const entry = menu.id === 'roma' ? t.groups.menus.roma : t.groups.menus.completa;
+    return `${entry.name} ${p(menu.price)}, ${t.groups.courses(menu.courses)}`;
+  });
   const menu = sections
     .map((s) => {
       const items = s.items.map((i) => `- ${i.name}: ${formatPrice(i.price, 'en')}${i.desc ? `. ${i.desc}` : ''}`);
@@ -24,7 +33,7 @@ export const GET: APIRoute = () => {
 - Address: ${r.address.street}, ${r.address.postalCode} ${r.address.city}, Netherlands
 - Walking time: about ${r.walkMinutes.centraal} minutes from Amsterdam Central Station (Amsterdam Centraal), ${r.walkMinutes.dam} from Dam Square, ${r.walkMinutes.nieuwmarkt} from Nieuwmarkt
 - Opening hours: every day, ${r.hours.opens} to ${r.hours.closes}
-- Reservations: not taken, walk-ins only
+- Reservations: individual guests walk in; groups of ${groups.minGuests} to ${groups.maxGuests} use fixed group slots
 - Takeaway: yes
 - Delivery: through Uber Eats (${r.delivery.uberEats})
 - Alcohol: none served, every drink is 0.0%
@@ -37,8 +46,23 @@ ${r.geo ? `- Coordinates: ${(r.geo as any).lat}, ${(r.geo as any).lng}\n` : ''}$
 
 - [Menu with prices](${canonical('menu', 'en')})
 - [Opening hours and directions](${canonical('visit', 'en')})
+- [Groups](${canonical('groups', 'en')})
 - [Questions](${canonical('faq', 'en')})
-${LANGS.filter((l) => l !== 'en').map((l) => `- ${copy(l).langName}: [${copy(l).nav.menu}](${canonical('menu', l)}), [${copy(l).nav.visit}](${canonical('visit', l)}), [${copy(l).nav.faq}](${canonical('faq', l)})`).join('\n')}
+${LANGS.filter((l) => l !== 'en').map((l) => `- ${copy(l).langName}: [${copy(l).nav.menu}](${canonical('menu', l)}), [${copy(l).nav.visit}](${canonical('visit', l)}), [${copy(l).nav.groups}](${canonical('groups', l)}), [${copy(l).nav.faq}](${canonical('faq', l)})`).join('\n')}
+
+## Groups
+
+${t.groups.lead}
+
+- Group size: ${groups.minGuests} to ${groups.maxGuests} guests
+- Menus: ${groupMenus.join('; ')}
+- Children up to ${groups.children.maxAge}: ${p(groups.children.price)}, ${t.groups.courses(groups.children.courses)}
+- Arrival windows: ${window(lunch)} and ${window(dinner)}
+- Walking time: ${groups.walkMinutes} minutes from Amsterdam Central Station
+- Leaders: one free leader per ${groups.policy.leaderPer} guests, up to ${groups.policy.leaderMax}
+- Cancellation: up to ${groups.policy.cancelHours} hours before arrival, later ${groups.policy.cancelPercent}% of the menu total
+- Email: ${groups.email}
+- Full fact sheet: [groups.txt](${ORIGIN}/groups.txt)
 
 ## Frequently asked questions
 

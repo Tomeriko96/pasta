@@ -4,13 +4,14 @@
 import Menu from '../../views/Menu.astro';
 import Visit from '../../views/Visit.astro';
 import Faq from '../../views/Faq.astro';
+import Groups from '../../views/Groups.astro';
 import { LANGS, routes, type Lang } from '../../lib/site';
 
-const VIEWS = { menu: Menu, visit: Visit, faq: Faq } as const;
+const VIEWS = { menu: Menu, visit: Visit, faq: Faq, groups: Groups } as const;
 
 export function getStaticPaths() {
   return LANGS.filter((l) => l !== 'en').flatMap((lang) =>
-    (['menu', 'visit', 'faq'] as const).map((page) => ({
+    (['menu', 'visit', 'faq', 'groups'] as const).map((page) => ({
       params: { lang, slug: routes[page][lang].split('/').filter(Boolean).pop()! },
       props: { page },
     })),

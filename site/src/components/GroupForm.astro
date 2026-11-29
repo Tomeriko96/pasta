@@ -1,0 +1,132 @@
+---
+import { groups, TURNSTILE_SITE_KEY } from '../lib/groups';
+import { copy } from '../i18n/copy';
+import type { Lang } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy(lang).groups.form;
+const guests = Array.from({ length: groups.maxGuests - groups.minGuests + 1 }, (_, i) => groups.minGuests + i);
+const leaders = Array.from({ length: groups.policy.leaderMax + 1 }, (_, i) => i);
+---
+<form
+  id="group-form"
+  class="group-form card"
+  novalidate
+  data-endpoint="https://www.seafoodbistro.nl/api/groups"
+  data-lang={lang}
+  data-msg-sending={t.sending}
+  data-msg-invalid={t.invalid}
+  data-msg-spam={t.spam}
+  data-msg-failed={t.failed}
+>
+  <h3>{t.heading}</h3>
+  <div class="fields">
+    <label>{t.date}<input type="date" name="date" required /></label>
+    <label>{t.arrival}
+      <select name="time" required>
+        {groups.arrivalTimes.map((time) => <option value={time}>{time}</option>)}
+      </select>
+    </label>
+    <label>{t.guests}
+      <select name="guests" required>
+        {guests.map((n) => <option value={n} selected={n === groups.minGuests}>{n}</option>)}
+      </select>
+    </label>
+    <label>{t.leaders}
+      <select name="leaders">
+        {leaders.map((n) => <option value={n}>{n}</option>)}
+      </select>
+    </label>
+    <label>{t.menu}
+      <select name="menu" required>
+        <option value="roma">{copy(lang).groups.menus.roma.name}</option>
+        <option value="completa">{copy(lang).groups.menus.completa.name}</option>
+      </select>
+    </label>
+    <label class="wide">{t.dietary}<textarea name="dietary" rows="2" maxlength="500"></textarea></label>
+    <label>{t.name}<input type="text" name="name" autocomplete="name" minlength="2" maxlength="100" required /></label>
+    <label>{t.company}<input type="text" name="company" autocomplete="organization" maxlength="100" /></label>
+    <label>{t.email}<input type="email" name="email" autocomplete="email" maxlength="200" required /></label>
+    <label>{t.phone}<input type="tel" name="phone" autocomplete="tel" inputmode="tel" pattern="[0-9+\(\)\-.\s]{6,30}" maxlength="30" required /></label>
+    <label>{t.country}<input type="text" name="country" autocomplete="country-name" maxlength="60" required /></label>
+    <label>{t.source}<input type="text" name="source" maxlength="120" /></label>
+    <label class="check"><input type="checkbox" name="invoice" value="true" /> {t.invoice}</label>
+    <label class="wide">{t.invoiceDetails}<input type="text" name="invoiceDetails" maxlength="200" /></label>
+    <label class="wide">{t.notes}<textarea name="notes" rows="3" maxlength="500"></textarea></label>
+    <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-language={lang} data-theme="light"></div>
+  <p class="form-actions"><button class="btn btn-green" type="submit">{t.send}</button></p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+  <p class="group-note">{t.privacy}</p>
+  <noscript><p class="group-note">{t.privacy}</p></noscript>
+</form>
+<div id="group-done" class="group-note" hidden tabindex="-1">
+  <p>{t.success}</p>
+</div>
+{groups.formEnabled && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>
+  const form = document.getElementById('group-form') as HTMLFormElement | null;
+  if (form) {
+    const d = form.dataset;
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const dateInput = form.querySelector<HTMLInputElement>('input[name="date"]')!;
+    const ymd = (time: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Amsterdam' }).format(new Date(time));
+    dateInput.min = ymd(Date.now());
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        status.textContent = d.msgInvalid!;
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      button.disabled = true;
+      status.textContent = d.msgSending!;
+      try {
+        const response = await fetch(d.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            restaurant: 'lc',
+            lang: d.lang,
+            date: data.date,
+            time: data.time,
+            guests: Number(data.guests),
+            leaders: Number(data.leaders),
+            menu: data.menu,
+            dietary: data.dietary,
+            name: data.name,
+            company: data.company,
+            email: data.email,
+            phone: data.phone,
+            country: data.country,
+            source: data.source,
+            invoice: Boolean(data.invoice),
+            invoiceDetails: data.invoiceDetails,
+            notes: data.notes,
+            website: data.website,
+            'cf-turnstile-response': data['cf-turnstile-response'] ?? '',
+          }),
+        });
+        const result = await response.json().catch(() => ({ ok: false, error: 'failed' }));
+        if (result.ok) {
+          form.hidden = true;
+          const done = document.getElementById('group-done')!;
+          done.hidden = false;
+          done.focus();
+          return;
+        }
+        const messages: Record<string, string | undefined> = { invalid: d.msgInvalid, spam: d.msgSpam };
+        status.textContent = messages[result.error] ?? d.msgFailed!;
+      } catch {
+        status.textContent = d.msgFailed!;
+      }
+      button.disabled = false;
+      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+    });
+  }
+</script>

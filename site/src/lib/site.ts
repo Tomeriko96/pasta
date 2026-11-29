@@ -21,6 +21,7 @@ export const routes = {
   menu: { en: '/menu/', nl: '/nl/menu/', it: '/it/menu/', de: '/de/speisekarte/', fr: '/fr/carte/', es: '/es/carta/' },
   visit: { en: '/visit/', nl: '/nl/route/', it: '/it/dove-siamo/', de: '/de/anfahrt/', fr: '/fr/acces/', es: '/es/como-llegar/' },
   faq: { en: '/faq/', nl: '/nl/faq/', it: '/it/domande/', de: '/de/fragen/', fr: '/fr/questions/', es: '/es/preguntas/' },
+  groups: { en: '/groups/', nl: '/nl/groepen/', it: '/it/gruppi/', de: '/de/gruppen/', fr: '/fr/groupes/', es: '/es/grupos/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 export type RouteKey = keyof typeof routes;
 
