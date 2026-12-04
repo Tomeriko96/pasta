@@ -6,7 +6,7 @@
 
 | File | Purpose |
 |------|---------|
-| `menu_definitief_hybrid_CLEAN.html` | **Single current menu** (the only menu HTML): 2-page A4 (max 2 pages), page 1 = Antipasti and Pasta, page 2 = Ravioli, Gnocchi, Risotto, Al Forno, Contorni, Dolce, Extras and Da Bere (Soft Drinks / Spritz 0.0 / Coffee). Hybrid descriptions, manually renamed fizzy line ("Fizzy ... Lemonade"). Locked items & prices. PDF: `pdf-menus-weasyprint/menu_definitief_hybrid_CLEAN.pdf` (render via weasyprint, see Commands). |
+| `menu_definitief_hybrid_CLEAN.html` | **Single current menu** (the only menu HTML): 2-page A4 (max 2 pages), in meal order: page 1 = Antipasti, Pasta (La Carbonara highlighted), Ravioli / Gnocchi / Risotto side by side, Extras; page 2 = Al Forno, Contorni and Dolce, then Da Bere (Soft Drinks / Spritz 0.0 / Coffee, all alcohol-free). Hybrid descriptions, manually renamed fizzy line ("Fizzy ... Lemonade"). Locked items & prices. PDF: `pdf-menus-weasyprint/menu_definitief_hybrid_CLEAN.pdf` (render via weasyprint, see Commands). |
 | `pdf-menus-weasyprint/menu_definitief_hybrid_CLEAN.pdf` | Current weasyprint render of the menu (exactly 2 pages). |
 | `site/` | **The public website** (lacarbonara.nl), an Astro project. Pages: home, menu, visit (hours and directions), FAQ, in English (`/`) and Dutch, Italian, German, French and Spanish (`/nl/`, `/it/`, `/de/`, `/fr/`, `/es/`, slugs in their own language). Plus `404.html`, `llms.txt`, `robots.txt`, `sitemap.xml` and `og.jpg` (all generated). Only photo: the restaurant's own storefront (`site/src/assets/storefront.jpg`, EXIF stripped). |
 | `site/src/data/menu.json` | **The menu for the website**, in English: sections, items, prices (numbers, in euros), descriptions. Translations in `site/src/i18n/menu-<lang>.json`, keyed by the English text. Pages, FAQ answers, menu schema and `llms.txt` all read from it. |
@@ -32,7 +32,7 @@
   2. **Print/PDF**: static A4 HTML (`menu_definitief_hybrid_CLEAN.html` is canonical), generated via weasyprint (see Commands). The PDF is for printing only and is not published on the website.
   3. **LG signage**: the attract loop MP4, played from USB.
 - A4 page dimensions hardcoded (210mm x 297mm) with `@page { size: A4 }`
-- Two-page structure: Page 1 = Antipasti & Drinks, Page 2 = Pasta & Extras
+- Two-page structure: Page 1 = Antipasti, Pasta, Ravioli, Gnocchi, Risotto, Extras; Page 2 = Al Forno, Contorni, Dolce, Da Bere
 - Fonts: Cormorant Garamond (headings/names) + Montserrat (body/prices) via Google Fonts `@import`
 - PDF generation: `uv run weasyprint menu_definitief_hybrid_CLEAN.html pdf-menus-weasyprint/menu_definitief_hybrid_CLEAN.pdf` (requires system GTK libs: present in devcontainer)
 - **Signage display**: LG 32SM5J-B, webOS 6.0, 1920×1080 panel used in **portrait (1080×1920)**. Plays the attract MP4 from USB (Plug & Play). It no longer uses Play via URL, so nothing on lacarbonara.nl is needed for the screen. History in `SIGNAGE_PLAN.md`.
