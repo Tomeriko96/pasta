@@ -32,7 +32,7 @@ This ensures fonts load quickly and render correctly across browsers and PDF gen
 The public site lives in `site/` (Astro, six languages). Menu data: `site/src/data/menu.json`; page text: `site/src/i18n/en.ts` and one file per language; voice and confirmed facts: `site/VOICE.md`. A push to `main` deploys to lacarbonara.nl, so work on a branch, run `npm run build` in `site/` and serve `site/dist` from the host. Never start servers inside the devcontainer. See AGENTS.md, section Website.
 
 ### Print menu
-- `menu_definitief_hybrid_CLEAN.html` - the single current menu (food on pages 1-2, drinks on page 3). Edit this file and re-render the PDF. Older variants were removed during the single-menu cleanup.
+- `menu_definitief_hybrid_CLEAN.html` - the single current menu (max 2 pages: Antipasti and Pasta on page 1; the other food and the drinks on page 2). Edit this file and re-render the PDF. Older variants were removed during the single-menu cleanup.
 
 ### Content Guidelines
 - No em-dashes (—) or en-dashes (–); use periods or commas
