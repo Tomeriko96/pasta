@@ -9,7 +9,7 @@ const menu = JSON.parse(readFileSync('src/data/menu.json', 'utf8'));
 const html = readFileSync(PRINT, 'utf8');
 
 const decode = (s) =>
-  s.replace(/&agrave;/g, 'à').replace(/&egrave;/g, 'è').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ').trim();
+  s.replace(/&agrave;/g, 'à').replace(/&egrave;/g, 'è').replace(/&ugrave;/g, 'ù').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ').trim();
 
 // <span class="nm|lnm|en">Name</span> ... <span class="pz|lpz">19</span> [</h3><p>Description</p>]
 const re = /<span class="(?:nm|lnm|en)">(.*?)<\/span>(?:<span class="(?:ldr|sp)"><\/span>)?<span class="(?:pz|lpz)">(.*?)<\/span>(?:<\/h3><p>(.*?)<\/p>)?/g;

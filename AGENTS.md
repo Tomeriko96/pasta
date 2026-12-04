@@ -6,8 +6,8 @@
 
 | File | Purpose |
 |------|---------|
-| `menu_definitief_hybrid_CLEAN.html` | **Single current menu** (the only menu HTML): 2-page A4, page 1 = Beverages (Soft Drinks / Alcohol-Free Cocktails / Coffee), page 2 = Antipasti & Pasta & Extras. Hybrid descriptions, manually renamed fizzy line ("Fizzy ... Lemonade"). Locked items & prices. PDF: `pdf-menus-weasyprint/menu_definitief_hybrid_CLEAN.pdf` (render via weasyprint, see Commands). |
-| `pdf-menus-weasyprint/menu_definitief_hybrid_CLEAN.pdf` | Current weasyprint render of the menu (exactly 2 pages). |
+| `menu_definitief_hybrid_CLEAN.html` | **Single current menu** (the only menu HTML): 3-page A4, pages 1-2 = food (Antipasti, Pasta; Ravioli, Gnocchi, Risotto, Al Forno, Contorni, Dolce, Extras), page 3 = Da Bere (Soft Drinks / Spritz 0.0 / Coffee). Hybrid descriptions, manually renamed fizzy line ("Fizzy ... Lemonade"). Locked items & prices. PDF: `pdf-menus-weasyprint/menu_definitief_hybrid_CLEAN.pdf` (render via weasyprint, see Commands). |
+| `pdf-menus-weasyprint/menu_definitief_hybrid_CLEAN.pdf` | Current weasyprint render of the menu (exactly 3 pages). |
 | `site/` | **The public website** (lacarbonara.nl), an Astro project. Pages: home, menu, visit (hours and directions), FAQ, in English (`/`) and Dutch, Italian, German, French and Spanish (`/nl/`, `/it/`, `/de/`, `/fr/`, `/es/`, slugs in their own language). Plus `404.html`, `llms.txt`, `robots.txt`, `sitemap.xml` and `og.jpg` (all generated). Only photo: the restaurant's own storefront (`site/src/assets/storefront.jpg`, EXIF stripped). |
 | `site/src/data/menu.json` | **The menu for the website**, in English: sections, items, prices (numbers, in euros), descriptions. Translations in `site/src/i18n/menu-<lang>.json`, keyed by the English text. Pages, FAQ answers, menu schema and `llms.txt` all read from it. |
 | `site/src/data/restaurant.json` | Address, phone, hours, takeaway, gluten-free surcharge, walking times (with source), map links. `geo` and `sameAs` are empty until the owner confirms them; fill them in and they appear in the Restaurant schema. |
