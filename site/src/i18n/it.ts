@@ -60,7 +60,6 @@ const it = (f: Facts): Copy => ({
     lead: `Possiamo preparare qualsiasi pasta senza glutine, con un supplemento di ${f.gf}.`,
     food: 'Da mangiare',
     drinks: 'Da bere',
-    drinksNote: 'Tutte le nostre bevande sono analcoliche.',
     featured: 'Specialità della casa',
   },
 

@@ -60,7 +60,6 @@ const de = (f: Facts): Copy => ({
     lead: `Jede Pasta können wir gegen ${f.gf} Aufpreis glutenfrei zubereiten.`,
     food: 'Essen',
     drinks: 'Getränke',
-    drinksNote: 'Alle unsere Getränke sind alkoholfrei.',
     featured: 'Specialità della casa',
   },
 

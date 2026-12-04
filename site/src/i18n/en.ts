@@ -61,7 +61,6 @@ const en = (f: Facts) => ({
     lead: `We can make any pasta gluten-free for ${f.gf} extra.`,
     food: 'Food',
     drinks: 'Drinks',
-    drinksNote: 'Every drink we serve is alcohol-free.',
     featured: 'Specialità della casa',
   },
 

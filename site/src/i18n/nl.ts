@@ -60,7 +60,6 @@ const nl = (f: Facts): Copy => ({
     lead: `Elke pasta kunnen we glutenvrij maken, voor ${f.gf} extra.`,
     food: 'Eten',
     drinks: 'Drinken',
-    drinksNote: 'Al onze drankjes zijn alcoholvrij.',
     featured: 'Specialità della casa',
   },
 
