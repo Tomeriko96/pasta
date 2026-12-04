@@ -110,9 +110,9 @@
       "id": "spritz",
       "title": "Spritz 0.0",
       "items": [
-        {"name": "Aperol Spritz 0.0", "price": 8},
-        {"name": "Bitter Spritz 0.0", "price": 8},
-        {"name": "Limoncello Spritz 0.0", "price": 8}
+        {"name": "Aperol Spritz 0.0", "price": 7},
+        {"name": "Bitter Spritz 0.0", "price": 7},
+        {"name": "Limoncello Spritz 0.0", "price": 7}
       ]
     },
     {
