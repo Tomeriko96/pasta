@@ -29,7 +29,7 @@
         {"name": "Pennette alle Verdure", "price": 20, "desc": "Pennette with sautéed seasonal vegetables, garlic and extra virgin olive oil."},
         {"name": "Rigatoni ai Funghi Porcini", "price": 22, "desc": "Rigatoni with porcini mushrooms, garlic and Parmigiano Reggiano."},
         {"name": "Pasta al Tartufo", "price": 22, "desc": "Pasta with black truffle, butter and Parmigiano Reggiano."},
-        {"name": "Linguine ai Gamberi Succulenti", "price": 22, "desc": "Linguine with succulent prawns, cherry tomatoes, garlic and parsley."},
+        {"name": "Linguine ai Gamberi", "price": 22, "desc": "Linguine with succulent prawns, cherry tomatoes, garlic and parsley."},
         {"name": "Pennette al Salmone", "price": 22, "desc": "Pennette with succulent salmon, cherry tomatoes and fresh basil."},
         {"name": "Gricia", "price": 18, "desc": "Rigatoni with guanciale, Pecorino Romano and black pepper."}
       ]

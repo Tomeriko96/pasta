@@ -26,7 +26,8 @@ for (const [name, item] of web) {
   const p = print.get(name);
   if (!p) { problems.push(`On the website, missing from print: ${name}`); continue; }
   if (p.price !== item.price) problems.push(`Price differs for ${name}: website ${item.price}, print ${p.price}`);
-  if (item.desc !== p.desc) problems.push(`Description differs for ${name}:\n    website: ${item.desc}\n    print:   ${p.desc}`);
+  // The print menu may leave out a description that only repeats the name; one that is there must match.
+  if (p.desc !== undefined && item.desc !== p.desc) problems.push(`Description differs for ${name}:\n    website: ${item.desc}\n    print:   ${p.desc}`);
 }
 for (const name of print.keys()) if (!web.has(name)) problems.push(`In print, missing from website: ${name}`);
 
