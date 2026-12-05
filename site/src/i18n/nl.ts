@@ -20,13 +20,13 @@ const nl = (f: Facts): Copy => ({
   guests: {
     title: "Foto’s van onze gasten",
     pomodoro: "Linguine met tomatensaus en basilicum.",
-    ragu: "Rigatoni Bolognese met Parmigiano Reggiano.",
+    ragu: "Penne Bolognese met Parmigiano Reggiano.",
     bruschetta: "Bruschetta Cremosa met stracciatella en tomaat.",
   },
   photos: {
     carbonara: "Linguine carbonara met guanciale, Pecorino Romano en zwarte peper.",
     bruschetta: "Bruschetta Cremosa: geroosterd brood met stracciatella, tomaat en basilicum.",
-    rigatoni: "Pomodoro: rigatoni met tomatensaus, Parmigiano Reggiano en basilicum.",
+    rigatoni: "Pomodoro: penne met tomatensaus, Parmigiano Reggiano en basilicum.",
   },
   footer: {
     allergy: 'Allergie of dieetwens? Zeg het voordat je bestelt.',

@@ -20,13 +20,13 @@ const es = (f: Facts): Copy => ({
   guests: {
     title: "Fotos de nuestros clientes",
     pomodoro: "Linguine con salsa de tomate y albahaca.",
-    ragu: "Bolognese: rigatoni con salsa boloñesa y Parmigiano Reggiano.",
+    ragu: "Bolognese: penne con salsa boloñesa y Parmigiano Reggiano.",
     bruschetta: "Bruschetta Cremosa con stracciatella y tomate.",
   },
   photos: {
     carbonara: "Linguine a la carbonara con guanciale, Pecorino Romano y pimienta negra.",
     bruschetta: "Bruschetta Cremosa: pan tostado con stracciatella, tomate y albahaca.",
-    rigatoni: "Pomodoro: rigatoni con salsa de tomate, Parmigiano Reggiano y albahaca.",
+    rigatoni: "Pomodoro: penne con salsa de tomate, Parmigiano Reggiano y albahaca.",
   },
   footer: {
     allergy: '¿Tienes alguna alergia o sigues una dieta especial? Dínoslo antes de pedir.',

@@ -21,13 +21,13 @@ const en = (f: Facts) => ({
   guests: {
     title: "Photos from our guests",
     pomodoro: "Linguine with tomato sauce and basil.",
-    ragu: "Bolognese: rigatoni with Bolognese sauce and Parmigiano Reggiano.",
+    ragu: "Bolognese: penne with Bolognese sauce and Parmigiano Reggiano.",
     bruschetta: "Bruschetta Cremosa with stracciatella and tomato.",
   },
   photos: {
     carbonara: "Linguine carbonara with guanciale, Pecorino Romano and black pepper.",
     bruschetta: "Bruschetta Cremosa: toasted bread with stracciatella, tomatoes and basil.",
-    rigatoni: "Pomodoro: rigatoni with tomato sauce, Parmigiano Reggiano and basil.",
+    rigatoni: "Pomodoro: penne with tomato sauce, Parmigiano Reggiano and basil.",
   },
   footer: {
     allergy: 'Allergies or dietary needs? Please tell us before you order.',
