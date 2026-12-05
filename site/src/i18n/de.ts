@@ -37,7 +37,7 @@ const de = (f: Facts): Copy => ({
   home: {
     title: 'Römische Carbonara nahe Amsterdam Centraal | La Carbonara',
     description: `Römische Carbonara ohne Sahne in der ${f.street}, Amsterdam. Täglich ${f.open} bis ${f.close} Uhr, ohne Reservierung. Alle Getränke sind alkoholfrei.`,
-    schema: 'Pastarestaurant in der Amsterdamer Innenstadt mit römischen Klassikern: Carbonara ohne Sahne, Cacio e Pepe, Amatriciana und Gricia. Keine Reservierungen, Essen zum Mitnehmen möglich, alle Getränke alkoholfrei.',
+    schema: 'Pastarestaurant in der Amsterdamer Innenstadt mit römischen Klassikern: Carbonara ohne Sahne, Cacio e Pepe und Amatriciana. Keine Reservierungen, Essen zum Mitnehmen möglich, alle Getränke alkoholfrei.',
     h1: 'Römische Carbonara in der Lange Niezel',
     lead: `Unsere Carbonara machen wir mit Guanciale, Eigelb, Pecorino Romano und schwarzem Pfeffer, ohne Sahne. Reservierungen nehmen wir nicht an, komm einfach vorbei oder nimm deine Pasta mit.`,
     pastaTitle: 'Unsere Pasta',

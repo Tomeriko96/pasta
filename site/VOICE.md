@@ -12,7 +12,7 @@ Every text on the site, in every language, should sound like someone at the door
 6. **Headings name the thing**: "Our pasta", "Opening hours and directions", "Questions". Not a mood.
 7. **Facts only.** No claim the owner has not confirmed. The pasta is not made in house, so never write "fresh pasta" or "homemade". Prices, hours and walking times come from the data (`${f.…}`), never typed by hand.
 8. **No em-dashes (—)** and no en-dashes (–) used as a dash. Use a period, comma or colon. The build fails if one slips in.
-9. **Italian dish names stay Italian** in every language (La Carbonara, Cacio e Pepe, Amatriciana, Gricia, Bruschetta…). Ingredient names like guanciale, Pecorino Romano, Parmigiano Reggiano and stracciatella stay as they are.
+9. **Italian dish names stay Italian** in every language (La Carbonara, Cacio e Pepe, Amatriciana, Bruschetta…). Ingredient names like guanciale, Pecorino Romano, Parmigiano Reggiano and stracciatella stay as they are.
 
 ## Confirmed facts (2026-11-14)
 

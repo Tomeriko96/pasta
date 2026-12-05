@@ -38,7 +38,7 @@ const en = (f: Facts) => ({
   home: {
     title: 'Roman carbonara near Amsterdam Central Station | La Carbonara',
     description: `Roman carbonara without cream at ${f.street}, Amsterdam. Open every day ${f.open} to ${f.close}, walk-ins and takeaway, every drink alcohol-free.`,
-    schema: 'Pasta restaurant in central Amsterdam with Roman classics: carbonara without cream, Cacio e Pepe, Amatriciana and Gricia. Walk-ins only, takeaway available, every drink alcohol-free.',
+    schema: 'Pasta restaurant in central Amsterdam with Roman classics: carbonara without cream, Cacio e Pepe and Amatriciana. Walk-ins only, takeaway available, every drink alcohol-free.',
     h1: 'Roman carbonara on Lange Niezel',
     lead: `We make our carbonara with guanciale, egg yolk, Pecorino Romano and black pepper, without cream. We don't take bookings, so just walk in, or take your pasta away.`,
     pastaTitle: 'Our pasta',

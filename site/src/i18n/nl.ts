@@ -37,7 +37,7 @@ const nl = (f: Facts): Copy => ({
   home: {
     title: 'Romeinse carbonara bij Amsterdam Centraal | La Carbonara',
     description: `Carbonara met guanciale, eidooier en Pecorino Romano, zonder room. Elke dag open van ${f.open} tot ${f.close}, zonder reservering. Afhalen kan ook.`,
-    schema: 'Pastarestaurant in Amsterdam met Romeinse klassiekers: carbonara zonder room, Cacio e Pepe, Amatriciana en Gricia. Je loopt zo binnen, afhalen kan ook en alle drankjes zijn alcoholvrij.',
+    schema: 'Pastarestaurant in Amsterdam met Romeinse klassiekers: carbonara zonder room, Cacio e Pepe en Amatriciana. Je loopt zo binnen, afhalen kan ook en alle drankjes zijn alcoholvrij.',
     h1: 'Carbonara zoals ze die in Rome maken',
     lead: `Guanciale, eidooier, Pecorino Romano en zwarte peper. Room zit er niet in. Je loopt zo binnen, of je neemt je pasta mee.`,
     pastaTitle: 'Onze pasta',

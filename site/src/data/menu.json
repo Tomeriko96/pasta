@@ -7,7 +7,7 @@
       "items": [
         {"name": "Bruschetta Classica", "price": 7, "desc": "Toasted bread with tomato, basil, garlic and extra virgin olive oil."},
         {"name": "Bruschetta Cremosa", "price": 9, "desc": "Toasted bread with stracciatella, tomatoes, fresh basil and extra virgin olive oil."},
-        {"name": "Bruschetta Formaggio", "price": 9, "desc": "Toasted bread with Gorgonzola Dolce, Pecorino Romano and Parmigiano Reggiano."},
+        {"name": "Bruschetta Formaggio", "price": 9, "desc": "Toasted bread with mozzarella."},
         {"name": "Polpette al Sugo Napoletana", "price": 12, "desc": "Meatballs in slow-cooked Neapolitan tomato sauce with Parmigiano Reggiano."},
         {"name": "Olive Marinate", "price": 4, "desc": "Italian olives marinated with herbs, garlic and citrus."}
       ]
@@ -30,8 +30,7 @@
         {"name": "Rigatoni ai Funghi Porcini", "price": 22, "desc": "Rigatoni with porcini mushrooms, garlic and Parmigiano Reggiano."},
         {"name": "Pasta al Tartufo", "price": 22, "desc": "Pasta with black truffle, butter and Parmigiano Reggiano."},
         {"name": "Linguine ai Gamberi", "price": 22, "desc": "Linguine with succulent prawns, cherry tomatoes, garlic and parsley."},
-        {"name": "Pennette al Salmone", "price": 22, "desc": "Pennette with succulent salmon, cherry tomatoes and fresh basil."},
-        {"name": "Gricia", "price": 18, "desc": "Rigatoni with guanciale, Pecorino Romano and black pepper."}
+        {"name": "Pennette al Salmone", "price": 22, "desc": "Pennette with succulent salmon, cherry tomatoes and fresh basil."}
       ]
     },
     {
@@ -70,7 +69,7 @@
       "id": "contorni",
       "title": "Contorni",
       "items": [
-        {"name": "Patate Rosolate", "price": 5, "desc": "Golden pan-roasted potatoes with rosemary."},
+        {"name": "Patate al Forno", "price": 5, "desc": "Golden pan-roasted potatoes with rosemary."},
         {"name": "Pane", "price": 4}
       ]
     },

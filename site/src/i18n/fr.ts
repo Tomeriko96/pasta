@@ -37,7 +37,7 @@ const fr = (f: Facts): Copy => ({
   home: {
     title: 'Carbonara romaine, centre d’Amsterdam | La Carbonara',
     description: `Carbonara romaine sans crème au ${f.street} à Amsterdam. Ouvert tous les jours de ${f.open} à ${f.close}, sans réservation. Toutes nos boissons sont sans alcool.`,
-    schema: 'Restaurant de pâtes dans le centre d’Amsterdam, avec les classiques romains : carbonara sans crème, Cacio e Pepe, Amatriciana et Gricia. Sans réservation, vente à emporter, toutes les boissons sans alcool.',
+    schema: 'Restaurant de pâtes dans le centre d’Amsterdam, avec les classiques romains : carbonara sans crème, Cacio e Pepe et Amatriciana. Sans réservation, vente à emporter, toutes les boissons sans alcool.',
     h1: `Carbonara romaine à Amsterdam, ${f.street}`,
     lead: `Notre carbonara, nous la faisons avec du guanciale, du jaune d’œuf, du Pecorino Romano et du poivre noir, sans crème. Nous ne prenons pas de réservations : venez directement, ou prenez vos pâtes à emporter.`,
     pastaTitle: 'Nos pâtes',
