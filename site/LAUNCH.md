@@ -4,7 +4,7 @@ Een merge naar `main` zet de site direct live. Werk deze lijst van boven naar be
 
 ## 0. Blokkerend: eerst afronden, dan pas mergen
 
-- [ ] **Eigen foto's.** Bevestig dat de foto's van de gevel, de rigatoni en de bruschetta van de zaak zelf zijn (geüpload als "Tomer").
+- [ ] **Eigen foto's.** Bevestig dat de foto's van de gevel, de penne en de bruschetta van de zaak zelf zijn (geüpload als "Tomer").
 - [ ] **Glutenvrij.** De site zegt dat elke pasta glutenvrij kan voor de toeslag. Laat de keuken bevestigen hoe dat bereid wordt: apart water, aparte pan, en geen gedeelde saus of kaas. Is het niet veilig bij coeliakie, zet dat er dan in alle zes talen bij.
 - [ ] **Vertalingen.** Laat IT, DE, FR, ES en NL nalezen door moedertaalsprekers. Geef ze `src/i18n/<taal>.ts` en `src/i18n/menu-<taal>.json`, plus `VOICE.md`.
 - [ ] **Menu.** De eigenaar keurt alle 37 gerechten, prijzen en beschrijvingen goed, en ook de print-PDF.

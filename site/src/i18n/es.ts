@@ -20,13 +20,13 @@ const es = (f: Facts): Copy => ({
   guests: {
     title: "Fotos de nuestros clientes",
     pomodoro: "Linguine con salsa de tomate y albahaca.",
-    ragu: "Bolognese: rigatoni con salsa boloñesa y Parmigiano Reggiano.",
+    ragu: "Bolognese: penne con salsa boloñesa y Parmigiano Reggiano.",
     bruschetta: "Bruschetta Cremosa con stracciatella y tomate.",
   },
   photos: {
     carbonara: "Linguine a la carbonara con guanciale, Pecorino Romano y pimienta negra.",
     bruschetta: "Bruschetta Cremosa: pan tostado con stracciatella, tomate y albahaca.",
-    rigatoni: "Pomodoro: rigatoni con salsa de tomate, Parmigiano Reggiano y albahaca.",
+    rigatoni: "Pomodoro: penne con salsa de tomate, Parmigiano Reggiano y albahaca.",
   },
   footer: {
     allergy: '¿Tienes alguna alergia o sigues una dieta especial? Dínoslo antes de pedir.',
@@ -37,7 +37,7 @@ const es = (f: Facts): Copy => ({
   home: {
     title: 'Carbonara romana cerca de Ámsterdam Centraal | La Carbonara',
     description: `Carbonara romana sin nata en ${f.street}, Ámsterdam. Abrimos todos los días de ${f.open} a ${f.close}, sin reservas y para llevar. Bebidas sin alcohol.`,
-    schema: 'Restaurante de pasta en el centro de Ámsterdam con clásicos romanos: carbonara sin nata, Cacio e Pepe, Amatriciana y Gricia. Sin reservas, con comida para llevar y todas las bebidas sin alcohol.',
+    schema: 'Restaurante de pasta en el centro de Ámsterdam con clásicos romanos: carbonara sin nata, Cacio e Pepe y Amatriciana. Sin reservas, con comida para llevar y todas las bebidas sin alcohol.',
     h1: 'Carbonara romana en Lange Niezel',
     lead: `Hacemos nuestra carbonara con guanciale, yema de huevo, Pecorino Romano y pimienta negra, sin nata. No aceptamos reservas, así que pásate cuando quieras o llévate la pasta.`,
     pastaTitle: 'Nuestra pasta',
@@ -60,7 +60,6 @@ const es = (f: Facts): Copy => ({
     lead: `Podemos preparar cualquier pasta sin gluten por ${f.gf} más.`,
     food: 'Comida',
     drinks: 'Bebidas',
-    drinksNote: 'Todas nuestras bebidas son sin alcohol.',
     featured: 'Specialità della casa',
   },
 

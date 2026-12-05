@@ -20,13 +20,13 @@ const it = (f: Facts): Copy => ({
   guests: {
     title: "Le foto dei nostri ospiti",
     pomodoro: "Linguine al pomodoro e basilico.",
-    ragu: "Bolognese: rigatoni al ragù bolognese con Parmigiano Reggiano.",
+    ragu: "Bolognese: penne al ragù bolognese con Parmigiano Reggiano.",
     bruschetta: "Bruschetta Cremosa con stracciatella e pomodorini.",
   },
   photos: {
     carbonara: "Linguine alla carbonara con guanciale, Pecorino Romano e pepe nero.",
     bruschetta: "Bruschetta Cremosa con stracciatella, pomodorini e basilico.",
-    rigatoni: "Rigatoni al pomodoro con Parmigiano Reggiano e basilico.",
+    rigatoni: "Penne al pomodoro con Parmigiano Reggiano e basilico.",
   },
   footer: {
     allergy: 'Allergie o esigenze alimentari? Diccelo prima di ordinare.',
@@ -37,7 +37,7 @@ const it = (f: Facts): Copy => ({
   home: {
     title: 'Carbonara romana nel centro di Amsterdam | La Carbonara',
     description: `Carbonara romana senza panna in ${f.street}, ad Amsterdam. Aperti tutti i giorni dalle ${f.open} alle ${f.close}, senza prenotazione, anche da asporto.`,
-    schema: 'Ristorante nel centro di Amsterdam con i classici della pasta romana: carbonara senza panna, Cacio e Pepe, Amatriciana e Gricia. Non si accettano prenotazioni, ma si può ordinare da asporto. Tutte le bevande sono analcoliche.',
+    schema: 'Ristorante nel centro di Amsterdam con i classici della pasta romana: carbonara senza panna, Cacio e Pepe e Amatriciana. Non si accettano prenotazioni, ma si può ordinare da asporto. Tutte le bevande sono analcoliche.',
     h1: 'Carbonara romana in Lange Niezel',
     lead: `La nostra carbonara la facciamo con guanciale, tuorlo d’uovo, Pecorino Romano e pepe nero, senza panna. Non accettiamo prenotazioni: vieni quando vuoi, oppure prendi la pasta da asporto.`,
     pastaTitle: 'La nostra pasta',
@@ -60,7 +60,6 @@ const it = (f: Facts): Copy => ({
     lead: `Possiamo preparare qualsiasi pasta senza glutine, con un supplemento di ${f.gf}.`,
     food: 'Da mangiare',
     drinks: 'Da bere',
-    drinksNote: 'Tutte le nostre bevande sono analcoliche.',
     featured: 'Specialità della casa',
   },
 

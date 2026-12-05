@@ -20,13 +20,13 @@ const nl = (f: Facts): Copy => ({
   guests: {
     title: "Foto’s van onze gasten",
     pomodoro: "Linguine met tomatensaus en basilicum.",
-    ragu: "Rigatoni Bolognese met Parmigiano Reggiano.",
+    ragu: "Penne Bolognese met Parmigiano Reggiano.",
     bruschetta: "Bruschetta Cremosa met stracciatella en tomaat.",
   },
   photos: {
     carbonara: "Linguine carbonara met guanciale, Pecorino Romano en zwarte peper.",
     bruschetta: "Bruschetta Cremosa: geroosterd brood met stracciatella, tomaat en basilicum.",
-    rigatoni: "Pomodoro: rigatoni met tomatensaus, Parmigiano Reggiano en basilicum.",
+    rigatoni: "Pomodoro: penne met tomatensaus, Parmigiano Reggiano en basilicum.",
   },
   footer: {
     allergy: 'Allergie of dieetwens? Zeg het voordat je bestelt.',
@@ -37,7 +37,7 @@ const nl = (f: Facts): Copy => ({
   home: {
     title: 'Romeinse carbonara bij Amsterdam Centraal | La Carbonara',
     description: `Carbonara met guanciale, eidooier en Pecorino Romano, zonder room. Elke dag open van ${f.open} tot ${f.close}, zonder reservering. Afhalen kan ook.`,
-    schema: 'Pastarestaurant in Amsterdam met Romeinse klassiekers: carbonara zonder room, Cacio e Pepe, Amatriciana en Gricia. Je loopt zo binnen, afhalen kan ook en alle drankjes zijn alcoholvrij.',
+    schema: 'Pastarestaurant in Amsterdam met Romeinse klassiekers: carbonara zonder room, Cacio e Pepe en Amatriciana. Je loopt zo binnen, afhalen kan ook en alle drankjes zijn alcoholvrij.',
     h1: 'Carbonara zoals ze die in Rome maken',
     lead: `Guanciale, eidooier, Pecorino Romano en zwarte peper. Room zit er niet in. Je loopt zo binnen, of je neemt je pasta mee.`,
     pastaTitle: 'Onze pasta',
@@ -60,7 +60,6 @@ const nl = (f: Facts): Copy => ({
     lead: `Elke pasta kunnen we glutenvrij maken, voor ${f.gf} extra.`,
     food: 'Eten',
     drinks: 'Drinken',
-    drinksNote: 'Al onze drankjes zijn alcoholvrij.',
     featured: 'Specialità della casa',
   },
 

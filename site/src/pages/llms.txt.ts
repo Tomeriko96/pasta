@@ -15,7 +15,7 @@ export const GET: APIRoute = () => {
 
   const body = `# ${r.name}
 
-> Pasta restaurant at ${r.address.street}, ${r.address.postalCode} ${r.address.city} (Amsterdam Centrum). Most dishes are Roman classics: carbonara without cream, cacio e pepe, amatriciana and gricia. Walk-ins only, takeaway available, every drink is alcohol-free.
+> Pasta restaurant at ${r.address.street}, ${r.address.postalCode} ${r.address.city} (Amsterdam Centrum). Most dishes are Roman classics: carbonara without cream, cacio e pepe and amatriciana. Walk-ins only, takeaway available, every drink is alcohol-free.
 
 ## Key facts
 

@@ -20,13 +20,13 @@ const de = (f: Facts): Copy => ({
   guests: {
     title: "Fotos unserer Gäste",
     pomodoro: "Linguine mit Tomatensauce und Basilikum.",
-    ragu: "Bolognese: Rigatoni mit Bolognese-Sauce und Parmigiano Reggiano.",
+    ragu: "Bolognese: Penne mit Bolognese-Sauce und Parmigiano Reggiano.",
     bruschetta: "Bruschetta Cremosa mit Stracciatella und Tomaten.",
   },
   photos: {
     carbonara: "Linguine Carbonara mit Guanciale, Pecorino Romano und schwarzem Pfeffer.",
     bruschetta: "Bruschetta Cremosa: geröstetes Brot mit Stracciatella, Tomaten und Basilikum.",
-    rigatoni: "Pomodoro: Rigatoni mit Tomatensauce, Parmigiano Reggiano und Basilikum.",
+    rigatoni: "Pomodoro: Penne mit Tomatensauce, Parmigiano Reggiano und Basilikum.",
   },
   footer: {
     allergy: 'Allergien oder besondere Ernährungswünsche? Sag uns bitte Bescheid, bevor du bestellst.',
@@ -37,7 +37,7 @@ const de = (f: Facts): Copy => ({
   home: {
     title: 'Römische Carbonara nahe Amsterdam Centraal | La Carbonara',
     description: `Römische Carbonara ohne Sahne in der ${f.street}, Amsterdam. Täglich ${f.open} bis ${f.close} Uhr, ohne Reservierung. Alle Getränke sind alkoholfrei.`,
-    schema: 'Pastarestaurant in der Amsterdamer Innenstadt mit römischen Klassikern: Carbonara ohne Sahne, Cacio e Pepe, Amatriciana und Gricia. Keine Reservierungen, Essen zum Mitnehmen möglich, alle Getränke alkoholfrei.',
+    schema: 'Pastarestaurant in der Amsterdamer Innenstadt mit römischen Klassikern: Carbonara ohne Sahne, Cacio e Pepe und Amatriciana. Keine Reservierungen, Essen zum Mitnehmen möglich, alle Getränke alkoholfrei.',
     h1: 'Römische Carbonara in der Lange Niezel',
     lead: `Unsere Carbonara machen wir mit Guanciale, Eigelb, Pecorino Romano und schwarzem Pfeffer, ohne Sahne. Reservierungen nehmen wir nicht an, komm einfach vorbei oder nimm deine Pasta mit.`,
     pastaTitle: 'Unsere Pasta',
@@ -60,7 +60,6 @@ const de = (f: Facts): Copy => ({
     lead: `Jede Pasta können wir gegen ${f.gf} Aufpreis glutenfrei zubereiten.`,
     food: 'Essen',
     drinks: 'Getränke',
-    drinksNote: 'Alle unsere Getränke sind alkoholfrei.',
     featured: 'Specialità della casa',
   },
 

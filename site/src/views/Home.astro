@@ -14,7 +14,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = copy(lang);
 const h = t.home;
-const roman = ['La Carbonara', 'Cacio e Pepe', 'Amatriciana', 'Gricia'];
+const roman = ['La Carbonara', 'Cacio e Pepe', 'Amatriciana'];
 const dishes = section('pasta').items.filter((i) => roman.includes(i.name));
 const signature = findItem('La Carbonara');
 const lemonades = section('soft-drinks').items.filter((i) => i.name.startsWith('Fizzy'));

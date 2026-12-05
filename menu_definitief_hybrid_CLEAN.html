@@ -3,104 +3,63 @@
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap");
-@page { size:A4; margin:13mm 16mm 11mm; background:#FCFAF3; }
+/* Two A4 pages, in the order of a meal.
+   Page 1 = antipasti and all first courses (pasta, ravioli, gnocchi, risotto) with their extras.
+   Page 2 = from the oven, sides, dessert, then the drinks (Da Bere). */
+
+
+
+
+
+@page { size:A4; margin:10mm 14mm 8mm; background:#FCFAF3; }
 *{margin:0;padding:0;box-sizing:border-box}
 body { color:#201E1A; font-family:"Montserrat",sans-serif; }
 .pg { page-break-after:always; } .pg:last-child { page-break-after:auto; }
-
-.mast { text-align:center; margin-bottom:6.5mm; }
-.mast h1 { font-family:"Cormorant Garamond",serif; font-size:27pt; font-weight:500;
-  letter-spacing:.18em; text-transform:uppercase; }
-.mast .s { font-size:5.8pt; letter-spacing:.34em; text-transform:uppercase;
-  color:#A2977F; margin-top:2.8mm; }
-
-h2 { font-size:6.8pt; font-weight:600; letter-spacing:.30em; text-transform:uppercase;
-  color:#8E2F28; text-align:center; border-top:.5pt solid #E1D8C4;
-  border-bottom:.5pt solid #E1D8C4; padding:1.7mm 0; margin:0 0 4.2mm; }
-section { margin-bottom:6.5mm; }
-.two { column-count:2; column-gap:11mm; }
-
-/* ── standard dish: name -> leader -> price ── */
-.a { break-inside:avoid; margin-bottom:3.4mm; }
-.a h3 { font-family:"Cormorant Garamond",serif; font-size:12.5pt; font-weight:600;
-  line-height:1.2; display:flex; align-items:baseline; }
-.a h3 .nm { flex:0 1 auto; }
-.a h3 .ldr { flex:1; border-bottom:.4pt dotted #C9BFA6; margin:0 2mm;
-  position:relative; top:-1mm; min-width:4mm; }
-.pz { font-family:"Cormorant Garamond",serif; font-variant-numeric:lining-nums;
-  font-feature-settings:"lnum" 1,"tnum" 1; font-size:12pt; font-weight:600;
-  color:#201E1A; white-space:nowrap; }
-.a p { font-size:6.9pt; font-weight:300; line-height:1.5; color:#746A5A; margin-top:.9mm; }
-
-/* ── specialita della casa: price inline, right beside the name ── */
-.lead { column-span:all; text-align:center; background:#F5EFE0;
-  padding:3.8mm 8mm; margin-bottom:4mm; }
-.lead h3 { display:block; text-align:center; font-size:19pt; }
-.lead .ldr { display:none; }
-.lead .lnm { }
-.lead .lpz { font-family:"Cormorant Garamond",serif; font-variant-numeric:lining-nums;
-  font-feature-settings:"lnum" 1,"tnum" 1; font-weight:600; color:#8E2F28;
-  margin-left:4mm; white-space:nowrap; }
-.lead p { font-size:8pt; max-width:140mm; margin:1.6mm auto 0; }
-.k { font-size:5.5pt; font-weight:600; letter-spacing:.30em; text-transform:uppercase;
-  color:#8E2F28; margin-bottom:2mm; }
-/* the antipasto special is a touch smaller than the pasta one */
-.lead.small h3 { font-size:15pt; }
-.lead.small { padding:3.2mm 8mm; margin-bottom:3.6mm; }
-
-/* ── EXTRAS: stacked one under the other ── */
-.stack { max-width:104mm; margin:0 auto; }
-.stack .e { display:flex; align-items:baseline; padding:1.5mm 0; break-inside:avoid; }
-.stack .en { font-family:"Cormorant Garamond",serif; font-size:11pt; }
-.stack .sp { flex:1; border-bottom:.4pt dotted #C9BFA6; margin:0 2mm;
-  position:relative; top:-1mm; }
-
-/* ── drinks ── */
-.dl .e { display:flex; align-items:baseline; break-inside:avoid; }
-.dl .en { font-family:"Cormorant Garamond",serif; font-size:11pt; }
-.dl .sp { flex:1; border-bottom:.4pt dotted #C9BFA6; margin:0 2mm;
-  position:relative; top:-1mm; }
-.sub { font-family:"Cormorant Garamond",serif; font-style:italic; font-size:9.5pt;
-  color:#8B8071; text-align:center; margin:-2.5mm 0 4mm; }
-.spritzbox { background:#F5EFE0; padding:7.5mm 8mm 6.5mm; }
-.spritzbox h2 { border-top:none; border-bottom:.5pt solid #DCCFB0; padding-top:0; }
-
-.pg.fill .flow section { margin-bottom:13mm; }
-.pg.fill .grid2 { display:grid; grid-template-columns:1fr 1fr; column-gap:11mm; }
-.pg.fill .dl .e { padding:3.3mm 0; }
-.pg.fill .dl .en { font-size:11.8pt; }
-.pg.fill h2 { margin-bottom:6.8mm; }
-
-footer { margin-top:7mm; padding-top:3mm; border-top:.5pt solid #E1D8C4;
-  text-align:center; font-family:"Cormorant Garamond",serif; font-style:italic;
-  font-size:10pt; color:#A2977F; }
+.mast { text-align:center; margin-bottom:3mm; }
+.mast h1 { font-family:"Cormorant Garamond",serif; font-size:23pt; font-weight:500; letter-spacing:.18em; text-transform:uppercase; }
+.mast .s { font-size:6pt; letter-spacing:.34em; text-transform:uppercase; color:#8E8470; margin-top:1.8mm; }
+h2 { font-size:7.5pt; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:#8E2F28;
+  border-bottom:.5pt solid #D9CDB0; padding-bottom:1.3mm; margin:0 0 2.6mm; text-align:left; }
+section { margin-bottom:3mm; }
+.cols { display:grid; grid-template-columns:1fr 1fr; column-gap:9mm; align-items:start; }
+.a { margin-bottom:1.6mm; break-inside:avoid; }
+.a h3 { font-family:"Cormorant Garamond",serif; font-size:12pt; font-weight:600; line-height:1.12; display:flex; align-items:baseline; }
+.a h3 .nm { flex:0 1 auto; } .a h3 .ldr { flex:1; border-bottom:.4pt dotted #B9AE96; margin:0 1.5mm; position:relative; top:-1mm; min-width:3mm; }
+.pz { font-family:"Cormorant Garamond",serif; font-variant-numeric:lining-nums; font-feature-settings:"lnum" 1,"tnum" 1; font-size:12.5pt; font-weight:600; white-space:nowrap; }
+.a p { font-size:7.8pt; font-weight:400; line-height:1.35; color:#5E5546; margin-top:.5mm; }
+.house { background:#F5EFE0; text-align:center; padding:2.6mm 8mm; margin-bottom:4mm; }
+.house .k { font-size:6pt; font-weight:600; letter-spacing:.3em; text-transform:uppercase; color:#8E2F28; margin-bottom:1.2mm; }
+.house h3 { font-family:"Cormorant Garamond",serif; font-size:19pt; font-weight:600; }
+.house h3 .lpz { color:#8E2F28; margin-left:4mm; font-size:19pt; }
+.house p { font-size:8.5pt; color:#5E5546; margin-top:.8mm; }
+.extras { margin-top:4mm; }
+.e { display:flex; align-items:baseline; break-inside:avoid; padding:.9mm 0; }
+.en { font-family:"Cormorant Garamond",serif; font-size:12pt; }
+.sp { flex:1; border-bottom:.4pt dotted #B9AE96; margin:0 1.5mm; position:relative; top:-1mm; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; column-gap:12mm; }
+.grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; column-gap:9mm; }
+.grid1 { display:grid; grid-template-columns:1fr; }
+.back .mast h1 { font-size:25pt; }
+.free { text-align:center; font-family:"Cormorant Garamond",serif; font-size:21pt; font-style:italic; color:#8E2F28; margin:-1mm 0 12mm; }
+.back section { margin-bottom:14mm; }
+.back .e { padding:2.4mm 0; } .back .en { font-size:14pt; } .back .pz { font-size:14pt; }
+.spritz { background:#F5EFE0; padding:5mm 7mm 4mm; } .spritz h2 { border-bottom-color:#DCCFB0; }
+.sub { font-size:7.5pt; color:#746A5A; margin:-1.4mm 0 2.4mm; }
+footer { margin-top:18mm; text-align:center; font-family:"Cormorant Garamond",serif; font-style:italic; font-size:11pt; color:#8E8470; }
 </style></head><body>
 
-<div class="pg">
+<div class="pg front">
   <div class="mast"><h1>La Carbonara</h1><div class="s">Cucina Italiana</div></div>
-
-  <section><h2>Antipasti</h2>
-    <div class="a lead small"><div class="k">Specialit&agrave; della casa</div><h3><span class="lnm">Bruschetta La Carbonara</span><span class="lpz">10</span></h3><p>Toasted bread with guanciale, egg yolk, Pecorino Romano and black pepper.</p></div>
-    <div class="two"><div class="a"><h3><span class="nm">Bruschetta Classica</span><span class="ldr"></span><span class="pz">8</span></h3><p>Toasted bread with tomato, basil, garlic and extra virgin olive oil.</p></div><div class="a"><h3><span class="nm">Bruschetta Cremosa</span><span class="ldr"></span><span class="pz">10</span></h3><p>Toasted bread with stracciatella, tomatoes, fresh basil and extra virgin olive oil.</p></div><div class="a"><h3><span class="nm">Bruschetta Bolognese</span><span class="ldr"></span><span class="pz">10</span></h3><p>Toasted bread with Bolognese sauce and Parmigiano Reggiano.</p></div><div class="a"><h3><span class="nm">Olive Marinate</span><span class="ldr"></span><span class="pz">5</span></h3><p>Italian olives marinated with herbs, garlic and citrus.</p></div></div>
-  </section>
-
-  <section><h2>Pasta</h2><div class="two"><div class="a lead"><div class="k">Specialit&agrave; della casa</div><h3><span class="lnm">La Carbonara</span><span class="lpz">19</span></h3><p>Linguine with guanciale, egg yolk, Pecorino Romano and black pepper.</p></div><div class="a"><h3><span class="nm">Cacio e Pepe</span><span class="ldr"></span><span class="pz">16</span></h3><p>Linguine with Pecorino Romano and freshly cracked black pepper.</p></div><div class="a"><h3><span class="nm">Amatriciana</span><span class="ldr"></span><span class="pz">18</span></h3><p>Rigatoni with guanciale, tomato sauce and Pecorino Romano.</p></div><div class="a"><h3><span class="nm">Bolognese</span><span class="ldr"></span><span class="pz">18</span></h3><p>Rigatoni with Bolognese sauce and Parmigiano Reggiano.</p></div><div class="a"><h3><span class="nm">Arrabbiata</span><span class="ldr"></span><span class="pz">15</span></h3><p>Rigatoni with spicy tomato sauce and Parmigiano Reggiano.</p></div><div class="a"><h3><span class="nm">Al Pomodoro</span><span class="ldr"></span><span class="pz">14</span></h3><p>Linguine with tomato sauce, fresh basil and Parmigiano Reggiano.</p></div><div class="a"><h3><span class="nm">Linguine al Pesto Genovese con Stracciatella</span><span class="ldr"></span><span class="pz">17</span></h3><p>Linguine with Genovese pesto and fresh stracciatella.</p></div><div class="a"><h3><span class="nm">Quattro Formaggi</span><span class="ldr"></span><span class="pz">20</span></h3><p>Rigatoni with Parmigiano Reggiano, Pecorino Romano, Gorgonzola Dolce and fresh stracciatella.</p></div><div class="a"><h3><span class="nm">Gricia</span><span class="ldr"></span><span class="pz">18</span></h3><p>Rigatoni with guanciale, Pecorino Romano and black pepper.</p></div></div></section>
-
-  <section><h2>Extras</h2><div class="stack"><div class="e"><span class="en">Gluten-Free Pasta</span><span class="sp"></span><span class="pz">3</span></div><div class="e"><span class="en">Add Pecorino Romano</span><span class="sp"></span><span class="pz">4</span></div><div class="e"><span class="en">Add Parmigiano Reggiano 22 Month Aged</span><span class="sp"></span><span class="pz">4</span></div><div class="e"><span class="en">Add Fresh Stracciatella</span><span class="sp"></span><span class="pz">4</span></div></div></section>
+  <div class="cols"><div><section><h2>Pasta</h2><div class="a"><h3><span class="nm">La Carbonara</span><span class="ldr"></span><span class="pz">19</span></h3><p>Linguine with guanciale, egg yolk, Pecorino Romano and black pepper.</p></div><div class="a"><h3><span class="nm">Cacio e Pepe</span><span class="ldr"></span><span class="pz">16</span></h3><p>Linguine with Pecorino Romano and freshly cracked black pepper.</p></div><div class="a"><h3><span class="nm">Amatriciana</span><span class="ldr"></span><span class="pz">18</span></h3><p>Penne with guanciale, tomato sauce and Pecorino Romano.</p></div><div class="a"><h3><span class="nm">Bolognese</span><span class="ldr"></span><span class="pz">18</span></h3><p>Penne with Bolognese sauce and Parmigiano Reggiano.</p></div><div class="a"><h3><span class="nm">Arrabbiata</span><span class="ldr"></span><span class="pz">15</span></h3><p>Penne with spicy tomato sauce and Parmigiano Reggiano.</p></div><div class="a"><h3><span class="nm">Al Pomodoro</span><span class="ldr"></span><span class="pz">14</span></h3></div><div class="a"><h3><span class="nm">Linguine al Pesto Genovese con Stracciatella</span><span class="ldr"></span><span class="pz">17</span></h3><p>Linguine with Genovese pesto and fresh stracciatella.</p></div><div class="a"><h3><span class="nm">Quattro Formaggi</span><span class="ldr"></span><span class="pz">20</span></h3><p>Penne with Parmigiano Reggiano, Pecorino Romano, Gorgonzola Dolce and fresh stracciatella.</p></div><div class="a"><h3><span class="nm">Aglio Olio e Peperoncino</span><span class="ldr"></span><span class="pz">14</span></h3></div><div class="a"><h3><span class="nm">Linguine con Polpette</span><span class="ldr"></span><span class="pz">20</span></h3></div><div class="a"><h3><span class="nm">Pennette alle Verdure</span><span class="ldr"></span><span class="pz">20</span></h3><p>Pennette with sautéed seasonal vegetables, garlic and extra virgin olive oil.</p></div><div class="a"><h3><span class="nm">Penne ai Funghi Porcini</span><span class="ldr"></span><span class="pz">22</span></h3><p>Penne with porcini mushrooms, garlic and Parmigiano Reggiano.</p></div><div class="a"><h3><span class="nm">Pasta al Tartufo</span><span class="ldr"></span><span class="pz">22</span></h3></div><div class="a"><h3><span class="nm">Linguine ai Gamberi</span><span class="ldr"></span><span class="pz">22</span></h3><p>Linguine with succulent prawns, cherry tomatoes, garlic and parsley.</p></div><div class="a"><h3><span class="nm">Pennette al Salmone</span><span class="ldr"></span><span class="pz">22</span></h3></div></section><section><h2>Ravioli</h2><div class="a"><h3><span class="nm">Ravioli al Tartufo</span><span class="ldr"></span><span class="pz">24</span></h3></div><div class="a"><h3><span class="nm">Ravioli Burro e Parmigiano</span><span class="ldr"></span><span class="pz">20</span></h3></div></section></div><div><section><h2>Antipasti</h2><div class="a"><h3><span class="nm">Bruschetta Classica</span><span class="ldr"></span><span class="pz">7</span></h3></div><div class="a"><h3><span class="nm">Bruschetta Cremosa</span><span class="ldr"></span><span class="pz">9</span></h3><p>Toasted bread with stracciatella, tomatoes, fresh basil and extra virgin olive oil.</p></div><div class="a"><h3><span class="nm">Bruschetta Formaggio</span><span class="ldr"></span><span class="pz">9</span></h3><p>Toasted bread with mozzarella.</p></div><div class="a"><h3><span class="nm">Polpette al Sugo Napoletana</span><span class="ldr"></span><span class="pz">12</span></h3><p>Meatballs in slow-cooked Neapolitan tomato sauce with Parmigiano Reggiano.</p></div><div class="a"><h3><span class="nm">Olive Marinate</span><span class="ldr"></span><span class="pz">4</span></h3></div></section><section><h2>Gnocchi</h2><div class="a"><h3><span class="nm">Gnocchi alla Sorrentina</span><span class="ldr"></span><span class="pz">18</span></h3><p>Potato gnocchi with tomato sauce, mozzarella and fresh basil.</p></div><div class="a"><h3><span class="nm">Gnocchi Quattro Formaggi</span><span class="ldr"></span><span class="pz">20</span></h3><p>Potato gnocchi with Parmigiano Reggiano, Pecorino Romano, Gorgonzola Dolce and fresh stracciatella.</p></div></section><section><h2>Risotto</h2><div class="a"><h3><span class="nm">Risotto ai Funghi Porcini</span><span class="ldr"></span><span class="pz">22</span></h3></div><div class="a"><h3><span class="nm">Risotto ai Gamberetti</span><span class="ldr"></span><span class="pz">24</span></h3></div></section><section><h2>Al Forno</h2><div class="a"><h3><span class="nm">Lasagne</span><span class="ldr"></span><span class="pz">18</span></h3><p>Baked layers of pasta with Bolognese sauce, béchamel and Parmigiano Reggiano.</p></div><div class="a"><h3><span class="nm">Melanzane alla Parmigiana</span><span class="ldr"></span><span class="pz">18</span></h3><p>Baked aubergine with tomato sauce, mozzarella and Parmigiano Reggiano.</p></div></section><section><h2>Contorni</h2><div class="a"><h3><span class="nm">Patate al Forno</span><span class="ldr"></span><span class="pz">5</span></h3></div><div class="a"><h3><span class="nm">Pane</span><span class="ldr"></span><span class="pz">4</span></h3></div></section><section><h2>Dolci</h2><div class="a"><h3><span class="nm">Tiramisù</span><span class="ldr"></span><span class="pz">7</span></h3></div></section></div></div>
+  <section class="extras"><h2>Extras</h2><div class="grid2"><div class="e"><span class="en">Gluten-Free Pasta</span><span class="sp"></span><span class="pz">3</span></div><div class="e"><span class="en">Add Pecorino Romano</span><span class="sp"></span><span class="pz">4</span></div><div class="e"><span class="en">Add Parmigiano Reggiano 22 Month Aged</span><span class="sp"></span><span class="pz">4</span></div><div class="e"><span class="en">Add Fresh Stracciatella</span><span class="sp"></span><span class="pz">4</span></div></div></section>
 </div>
 
-<div class="pg fill">
+<div class="pg back">
   <div class="mast"><h1>Da Bere</h1></div>
-  <div class="flow">
-    <section><h2>Soft Drinks</h2><div class="grid2 dl"><div class="e"><span class="en">Fizzy Amarena Fabbri Lemonade</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Fizzy Mint Lemonade</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Fizzy Lemon Lemonade</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Fizzy Strawberry Lemonade</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Fizzy Ice Tea Lemonade</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Fizzy Passionfruit Lemonade</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Still Water 0.70 L</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Sparkling Water 0.70 L</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Birra Moretti Zero 0.0</span><span class="sp"></span><span class="pz">6</span></div></div></section>
-
-    <section class="spritzbox"><h2>Spritz 0.0</h2>
-      
-      <div class="grid2 dl"><div class="e"><span class="en">Aperol Spritz 0.0</span><span class="sp"></span><span class="pz">8</span></div><div class="e"><span class="en">Bitter Spritz 0.0</span><span class="sp"></span><span class="pz">8</span></div><div class="e"><span class="en">Limoncello Spritz 0.0</span><span class="sp"></span><span class="pz">8</span></div></div>
-    </section>
-
-    <section><h2>Coffee</h2><div class="grid2 dl"><div class="e"><span class="en">Espresso</span><span class="sp"></span><span class="pz">3</span></div><div class="e"><span class="en">Coffee</span><span class="sp"></span><span class="pz">3</span></div><div class="e"><span class="en">Cappuccino</span><span class="sp"></span><span class="pz">4</span></div><div class="e"><span class="en">Latte Macchiato</span><span class="sp"></span><span class="pz">4</span></div><div class="e"><span class="en">Iced Coffee Latte Caramel</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Iced Coffee Latte Vanilla</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Iced Coffee Latte Hazelnut</span><span class="sp"></span><span class="pz">5</span></div></div></section>
-  </div>
+  <section class="spritz"><h2>Spritz 0.0</h2><div class="grid1"><div class="e"><span class="en">Aperol Spritz 0.0</span><span class="sp"></span><span class="pz">7</span></div><div class="e"><span class="en">Bitter Spritz 0.0</span><span class="sp"></span><span class="pz">7</span></div><div class="e"><span class="en">Limoncello Spritz 0.0</span><span class="sp"></span><span class="pz">7</span></div></div></section>
+  <section><h2>Sparkling Lemonades</h2><div class="grid2"><div class="e"><span class="en">Fizzy Amarena Fabbri Lemonade</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Fizzy Mint Lemonade</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Fizzy Lemon Lemonade</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Fizzy Strawberry Lemonade</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Fizzy Ice Tea Lemonade</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Fizzy Passionfruit Lemonade</span><span class="sp"></span><span class="pz">5</span></div></div></section>
+  <section><h2>Water &amp; Beer 0.0</h2><div class="grid2"><div class="e"><span class="en">Still Water 0.70 L</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Sparkling Water 0.70 L</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Birra Moretti Zero 0.0</span><span class="sp"></span><span class="pz">6</span></div></div></section>
+  <section><h2>Coffee</h2><div class="grid2"><div><div class="e"><span class="en">Espresso</span><span class="sp"></span><span class="pz">3</span></div><div class="e"><span class="en">Coffee</span><span class="sp"></span><span class="pz">3</span></div><div class="e"><span class="en">Cappuccino</span><span class="sp"></span><span class="pz">4</span></div><div class="e"><span class="en">Latte Macchiato</span><span class="sp"></span><span class="pz">4</span></div></div><div><div class="e"><span class="en">Iced Coffee Latte Caramel</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Iced Coffee Latte Vanilla</span><span class="sp"></span><span class="pz">5</span></div><div class="e"><span class="en">Iced Coffee Latte Hazelnut</span><span class="sp"></span><span class="pz">5</span></div></div></div></section>
   <footer>Buon appetito.</footer>
 </div>
 </body></html>

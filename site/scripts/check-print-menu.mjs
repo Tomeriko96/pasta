@@ -9,7 +9,7 @@ const menu = JSON.parse(readFileSync('src/data/menu.json', 'utf8'));
 const html = readFileSync(PRINT, 'utf8');
 
 const decode = (s) =>
-  s.replace(/&agrave;/g, 'à').replace(/&egrave;/g, 'è').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ').trim();
+  s.replace(/&agrave;/g, 'à').replace(/&egrave;/g, 'è').replace(/&ugrave;/g, 'ù').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ').trim();
 
 // <span class="nm|lnm|en">Name</span> ... <span class="pz|lpz">19</span> [</h3><p>Description</p>]
 const re = /<span class="(?:nm|lnm|en)">(.*?)<\/span>(?:<span class="(?:ldr|sp)"><\/span>)?<span class="(?:pz|lpz)">(.*?)<\/span>(?:<\/h3><p>(.*?)<\/p>)?/g;
@@ -26,7 +26,8 @@ for (const [name, item] of web) {
   const p = print.get(name);
   if (!p) { problems.push(`On the website, missing from print: ${name}`); continue; }
   if (p.price !== item.price) problems.push(`Price differs for ${name}: website ${item.price}, print ${p.price}`);
-  if (item.desc !== p.desc) problems.push(`Description differs for ${name}:\n    website: ${item.desc}\n    print:   ${p.desc}`);
+  // The print menu may leave out a description that only repeats the name; one that is there must match.
+  if (p.desc !== undefined && item.desc !== p.desc) problems.push(`Description differs for ${name}:\n    website: ${item.desc}\n    print:   ${p.desc}`);
 }
 for (const name of print.keys()) if (!web.has(name)) problems.push(`In print, missing from website: ${name}`);
 

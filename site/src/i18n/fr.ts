@@ -20,13 +20,13 @@ const fr = (f: Facts): Copy => ({
   guests: {
     title: "Les photos de nos clients",
     pomodoro: "Linguine à la sauce tomate et au basilic.",
-    ragu: "Bolognese : rigatoni à la sauce bolognaise et au Parmigiano Reggiano.",
+    ragu: "Bolognese : penne à la sauce bolognaise et au Parmigiano Reggiano.",
     bruschetta: "Bruschetta Cremosa à la stracciatella et à la tomate.",
   },
   photos: {
     carbonara: "Linguine carbonara au guanciale, Pecorino Romano et poivre noir.",
     bruschetta: "Bruschetta Cremosa : pain grillé, stracciatella, tomates et basilic.",
-    rigatoni: "Pomodoro : rigatoni à la sauce tomate, au Parmigiano Reggiano et au basilic.",
+    rigatoni: "Pomodoro : penne à la sauce tomate, au Parmigiano Reggiano et au basilic.",
   },
   footer: {
     allergy: 'Une allergie ou un régime particulier ? Dites-le-nous avant de commander.',
@@ -37,7 +37,7 @@ const fr = (f: Facts): Copy => ({
   home: {
     title: 'Carbonara romaine, centre d’Amsterdam | La Carbonara',
     description: `Carbonara romaine sans crème au ${f.street} à Amsterdam. Ouvert tous les jours de ${f.open} à ${f.close}, sans réservation. Toutes nos boissons sont sans alcool.`,
-    schema: 'Restaurant de pâtes dans le centre d’Amsterdam, avec les classiques romains : carbonara sans crème, Cacio e Pepe, Amatriciana et Gricia. Sans réservation, vente à emporter, toutes les boissons sans alcool.',
+    schema: 'Restaurant de pâtes dans le centre d’Amsterdam, avec les classiques romains : carbonara sans crème, Cacio e Pepe et Amatriciana. Sans réservation, vente à emporter, toutes les boissons sans alcool.',
     h1: `Carbonara romaine à Amsterdam, ${f.street}`,
     lead: `Notre carbonara, nous la faisons avec du guanciale, du jaune d’œuf, du Pecorino Romano et du poivre noir, sans crème. Nous ne prenons pas de réservations : venez directement, ou prenez vos pâtes à emporter.`,
     pastaTitle: 'Nos pâtes',
@@ -60,7 +60,6 @@ const fr = (f: Facts): Copy => ({
     lead: `Nous pouvons préparer toutes nos pâtes sans gluten, avec un supplément de ${f.gf}.`,
     food: 'À manger',
     drinks: 'À boire',
-    drinksNote: 'Toutes nos boissons sont sans alcool.',
     featured: 'Specialità della casa',
   },
 

@@ -21,13 +21,13 @@ const en = (f: Facts) => ({
   guests: {
     title: "Photos from our guests",
     pomodoro: "Linguine with tomato sauce and basil.",
-    ragu: "Bolognese: rigatoni with Bolognese sauce and Parmigiano Reggiano.",
+    ragu: "Bolognese: penne with Bolognese sauce and Parmigiano Reggiano.",
     bruschetta: "Bruschetta Cremosa with stracciatella and tomato.",
   },
   photos: {
     carbonara: "Linguine carbonara with guanciale, Pecorino Romano and black pepper.",
     bruschetta: "Bruschetta Cremosa: toasted bread with stracciatella, tomatoes and basil.",
-    rigatoni: "Pomodoro: rigatoni with tomato sauce, Parmigiano Reggiano and basil.",
+    rigatoni: "Pomodoro: penne with tomato sauce, Parmigiano Reggiano and basil.",
   },
   footer: {
     allergy: 'Allergies or dietary needs? Please tell us before you order.',
@@ -38,7 +38,7 @@ const en = (f: Facts) => ({
   home: {
     title: 'Roman carbonara near Amsterdam Central Station | La Carbonara',
     description: `Roman carbonara without cream at ${f.street}, Amsterdam. Open every day ${f.open} to ${f.close}, walk-ins and takeaway, every drink alcohol-free.`,
-    schema: 'Pasta restaurant in central Amsterdam with Roman classics: carbonara without cream, Cacio e Pepe, Amatriciana and Gricia. Walk-ins only, takeaway available, every drink alcohol-free.',
+    schema: 'Pasta restaurant in central Amsterdam with Roman classics: carbonara without cream, Cacio e Pepe and Amatriciana. Walk-ins only, takeaway available, every drink alcohol-free.',
     h1: 'Roman carbonara on Lange Niezel',
     lead: `We make our carbonara with guanciale, egg yolk, Pecorino Romano and black pepper, without cream. We don't take bookings, so just walk in, or take your pasta away.`,
     pastaTitle: 'Our pasta',
@@ -61,7 +61,6 @@ const en = (f: Facts) => ({
     lead: `We can make any pasta gluten-free for ${f.gf} extra.`,
     food: 'Food',
     drinks: 'Drinks',
-    drinksNote: 'Every drink we serve is alcohol-free.',
     featured: 'Specialità della casa',
   },
 
